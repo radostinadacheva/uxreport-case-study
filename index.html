@@ -141,9 +141,10 @@
     border-radius: 14px;
     color: #f2f3f5;
     background:
-      radial-gradient(ellipse at 88% 8%, rgba(119,143,173,.16), transparent 34%),
-      linear-gradient(135deg, #171a1f 0%, #20242b 58%, #191d23 100%);
-    border: 1px solid #343a43;
+      radial-gradient(ellipse at 82% 18%, rgba(166,76,121,.22), transparent 34%),
+      radial-gradient(ellipse at 12% 90%, rgba(94,71,132,.22), transparent 35%),
+      #171519;
+    border: 1px solid rgba(220,133,173,.20);
     box-shadow: 0 18px 48px rgba(0,0,0,.28);
     font-family: inherit;
     isolation: isolate;
@@ -154,18 +155,18 @@
     inset: 0;
     pointer-events: none;
     opacity: .42;
-    background-image: linear-gradient(rgba(225,232,240,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(225,232,240,.035) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(220,133,173,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(220,133,173,.045) 1px, transparent 1px);
     background-size: 42px 42px;
   }
   .film-topbar {
     position: absolute; z-index: 4; top: 0; left: 6%; right: 6%; height: 13%;
     display: flex; align-items: center; justify-content: space-between;
-    border-bottom: 1px solid #3b414a;
+    border-bottom: 1px solid rgba(220,133,173,.20);
     font-size: 14px; font-weight: 650;
   }
   .film-brand { color: #f2f3f5; letter-spacing:-.03em; }
-  .film-stage { color: #a7adb7; font-weight: 500; }
-  .film-stage i { display:inline-block;width:5px;height:5px;margin:0 8px 2px;border-radius:50%;background:#9bb8d6; }
+  .film-stage { color: #b9aeb9; font-weight: 500; }
+  .film-stage i { display:inline-block;width:5px;height:5px;margin:0 8px 2px;border-radius:50%;background:#d98aac; }
   .film-scene {
     position:absolute; z-index:2; inset:17% 6% 17%;
     display:grid; grid-template-columns:minmax(0, 1fr) minmax(320px, .92fr);
@@ -176,14 +177,14 @@
   .scene-review { animation-delay:6s; }
   .scene-insight { animation-delay:12s; }
   .scene-copy { max-width:490px; }
-  .film-eyebrow { margin-bottom:15px;color:#a9c5e2;font-size:14px;font-weight:700;letter-spacing:.015em; }
+  .film-eyebrow { margin-bottom:15px;color:#d9a0bb;font-size:14px;font-weight:700;letter-spacing:.015em; }
   .film-scene h3 {
     max-width:490px;margin:0;color:#f4f5f7;
     font-size:clamp(34px,4.1vw,54px);line-height:1.02;
     letter-spacing:-.055em;font-weight:750;
   }
   .film-scene p {
-    max-width:440px;margin:18px 0 0;color:#b0b7c1;
+    max-width:440px;margin:18px 0 0;color:#c3b9c5;
     font-size:clamp(15px,1.55vw,18px);line-height:1.5;
   }
   .scene-visual { position:relative;width:100%;max-width:430px;justify-self:end; }
@@ -196,9 +197,9 @@
     animation: journey-highlight 6s ease-in-out infinite;
   }
   .journey-card:nth-of-type(3){animation-delay:.7s}.journey-card:nth-of-type(4){animation-delay:1.4s}
-  .journey-card span { grid-row:span 2;color:#a9c5e2;font-size:12px;font-weight:700; }
+  .journey-card span { grid-row:span 2;color:#d9a0bb;font-size:12px;font-weight:700; }
   .journey-card b { font-size:15px; }
-  .journey-card small { margin-top:3px;color:#aeb5bf;font-size:12px; }
+  .journey-card small { margin-top:3px;color:#c3b9c5;font-size:12px; }
   .dashboard-visual { padding:8px; }
   .dashboard-window {
     position:relative;width:100%;height:265px;overflow:visible;
@@ -218,28 +219,28 @@
   .dash-subtitle { width:78%;height:6px;border-radius:5px;background:#606a77; }
   .dash-metrics { display:flex;gap:10px;margin-top:24px; }
   .dash-metrics span { flex:1;height:69px;border:1px solid #414a56;border-radius:6px;background:#303640; }
-  .dash-action { width:39%;height:24px;margin-top:19px;border-radius:4px;background:#a9c5e2; }
+  .dash-action { width:39%;height:24px;margin-top:19px;border-radius:4px;background:#d9a0bb; }
   .dashboard-callout {
-    position:absolute;right:-12px;bottom:22px;padding:11px 15px;border:1px solid #617b96;
-    border-radius:6px;background:#303844;color:#edf2f7;font-size:12px;
+    position:absolute;right:-12px;bottom:22px;padding:11px 15px;border:1px solid #a96f8c;
+    border-radius:6px;background:#332633;color:#edf2f7;font-size:12px;
     box-shadow:0 9px 22px rgba(0,0,0,.28);animation:callout-pulse 2.5s ease-in-out infinite;
   }
   .synthesis-visual { display:flex;flex-direction:column;gap:10px;max-width:390px; }
   .finding-card { padding:12px 15px;border:1px solid #3b424d;border-radius:6px;background:#fff;font-size:13px;color:#45463f;box-shadow:0 4px 14px rgba(0,0,0,.16);animation:finding-arrive 6s ease-in-out infinite; }
   .finding-card:nth-child(2){animation-delay:.25s}.finding-card:nth-child(3){animation-delay:.5s}
-  .synthesis-down { text-align:center;color:#a9c5e2;font-size:22px;line-height:1; }
-  .insight-card { padding:16px 18px;border:1px solid #e0d1b3;border-radius:7px;background:#f1e8d8;color:#28251f;box-shadow:0 9px 24px rgba(30,31,27,.08); }
+  .synthesis-down { text-align:center;color:#d9a0bb;font-size:22px;line-height:1; }
+  .insight-card { padding:16px 18px;border:1px solid #b9829d;border-radius:7px;background:#ead8e2;color:#332633;box-shadow:0 9px 24px rgba(30,31,27,.08); }
   .insight-card small { display:block;margin-bottom:6px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase; }
   .insight-card b { display:block;font-size:16px;line-height:1.35; }
   .film-footer { position:absolute;z-index:5;left:6%;right:6%;bottom:0;height:13%; }
   .film-progress { display:flex;gap:7px;height:3px;margin-bottom:11px; }
-  .film-progress span { position:relative;flex:1;overflow:hidden;border-radius:3px;background:#414954; }
-  .film-progress span::after { content:"";position:absolute;inset:0;background:#a9c5e2;transform:scaleX(0);transform-origin:left; }
+  .film-progress span { position:relative;flex:1;overflow:hidden;border-radius:3px;background:#4a3c49; }
+  .film-progress span::after { content:"";position:absolute;inset:0;background:#d9a0bb;transform:scaleX(0);transform-origin:left; }
   .film-progress span:nth-child(1)::after { animation:progress-one 18s linear infinite; }
   .film-progress span:nth-child(2)::after { animation:progress-two 18s linear infinite; }
   .film-progress span:nth-child(3)::after { animation:progress-three 18s linear infinite; }
   .film-controls { display:flex;align-items:center;gap:12px;color:#a7aeb8;font-size:10px; }
-  .film-time{flex:1;letter-spacing:.08em}.film-time b{color:#a9c5e2;padding:0 5px}
+  .film-time{flex:1;letter-spacing:.08em}.film-time b{color:#d9a0bb;padding:0 5px}
   .film-step-count{font-size:10px;letter-spacing:.08em;color:#929ba7}
   @keyframes research-scene-cycle {
     0%,4%{opacity:0;transform:translateY(12px)}
@@ -258,8 +259,8 @@
     0%,67% { transform:scaleX(0); }
     98%,100% { transform:scaleX(1); }
   }
-  @keyframes journey-highlight { 0%,100%{border-color:#deddd6;background:#fff} 18%,45%{border-color:#c49a52;background:#fbf6ed} }
-  @keyframes callout-pulse { 0%,100%{transform:translateY(0);border-color:#d9c69e} 50%{transform:translateY(-4px);border-color:#b58a48} }
+  @keyframes journey-highlight { 0%,100%{border-color:#8c6b7d;background:#fff} 18%,45%{border-color:#d98aac;background:#493342} }
+  @keyframes callout-pulse { 0%,100%{transform:translateY(0);border-color:#a96f8c} 50%{transform:translateY(-4px);border-color:#e1a1bd} }
   @keyframes finding-arrive { 0%,100%{opacity:.55;transform:translateX(7px)} 18%,50%{opacity:1;transform:translateX(0)} }
   @media(max-width:700px) {
     .stage-section .stage-animation{width:94vw}
