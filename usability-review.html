@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>UX.Report — Usability Expert Review</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,"Helvetica Neue",Arial,sans-serif;background:#171519;color:#f8f5f7}
+body{background:radial-gradient(ellipse at 85% 0%,rgba(180,88,135,.18),transparent 35%),#171519}
+main{width:min(1320px,100% - 48px);margin:0 auto;padding:52px 0 70px}
+a{color:inherit}.back{display:inline-flex;gap:9px;align-items:center;color:#c5bbc3;text-decoration:none;font-size:13px;margin-bottom:54px}.back:hover{color:#fff}
+.kicker{color:#d98aac;font-size:11px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;margin:0 0 16px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1;letter-spacing:-.06em;margin:0;max-width:900px}
+.lead{max-width:700px;color:#bdb5bd;line-height:1.65;font-size:16px;margin:22px 0 34px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}.stat{border:1px solid #3a333c;background:#211e24;border-radius:999px;padding:9px 14px;color:#e8dfe6;font-size:12px}.stat b{color:#fff;margin-right:5px}
+.viewer-shell{border:1px solid #49404a;border-radius:18px;overflow:hidden;background:#0f0e11;box-shadow:0 30px 90px rgba(0,0,0,.35)}.viewer-top{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid #332d35;color:#a89faa;font-size:11px}.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:#655b67}.dots i:first-child{background:#d88bac}
+iframe{display:block;width:100%;height:min(78vw,850px);min-height:560px;border:0;background:#fff}.viewer-actions{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-top:22px;color:#a9a0aa;font-size:13px}.open{color:#f0b0ca;text-decoration:none;font-weight:650}.open:hover{text-decoration:underline}
+@media(max-width:650px){main{width:calc(100% - 32px);padding-top:28px}.back{margin-bottom:38px}iframe{min-height:460px;height:125vw}.viewer-actions{align-items:flex-start;flex-direction:column}}
+</style></head><body><main>
+<a class="back" href="uxreport_case_study_usability_section.html">← Back to case study</a>
+<p class="kicker">UX.REPORT · FULL PRESENTATION</p><h1>Usability Expert Review</h1>
+<p class="lead">Explore the complete review presentation, including the identified usability strengths, issues, evidence screenshots, usability attributes and recommendations.</p>
+<div class="stats"><span class="stat"><b>15</b> findings</span><span class="stat"><b>5</b> usability attributes</span><span class="stat"><b>3</b> evaluated areas</span></div>
+<div class="viewer-shell"><div class="viewer-top"><span>INTERACTIVE PRESENTATION</span><span class="dots"><i></i><i></i><i></i></span></div><iframe id="presentation-frame" src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2Fw0iqpMzztA2C6vqjOgX0yk%2F05-SoftUni---Usability-Evaluation--Homework---Copy---Copy-%3Fnode-id%3D1-24%26viewport%3D1524%252C1178%252C0.5%26t%3DWoS6DzYgqDV6SGXb-1%26scaling%3Dcontain%26content-scaling%3Dfixed%26page-id%3D0%253A1" allowfullscreen loading="lazy" title="UX.Report Usability Expert Review presentation"></iframe></div>
+<div class="viewer-actions"><span id="slide-context" aria-live="polite">Use the presentation controls to navigate through the review.</span><a class="open" href="https://www.figma.com/proto/w0iqpMzztA2C6vqjOgX0yk/05-SoftUni---Usability-Evaluation--Homework---Copy---Copy-?node-id=1-24&viewport=1524%2C1178%2C0.5&t=WoS6DzYgqDV6SGXb-1&scaling=contain&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noopener">Open presentation in Figma ↗</a></div>
+</main>
+<script>
+(() => {
+  const slideNodes = {
+    'finding-01': { node: '7717-111', title: 'Page-specific objective setting' },
+    'finding-02': { node: '3183-24', title: 'Primary call-to-action lacks emphasis' },
+    'finding-03': { node: '7748-165', title: 'Irrelevant optimisation recommendations' },
+    'finding-04': { node: '7751-237', title: 'Actionable optimisation recommendations' }
+  };
+  const params = new URLSearchParams({
+    'node-id': '1-24', viewport: '1524,1178,0.5', t: 'WoS6DzYgqDV6SGXb-1',
+    scaling: 'contain', 'content-scaling': 'fixed', 'page-id': '0:1'
+  });
+  const selected = slideNodes[decodeURIComponent(location.hash.slice(1))];
+  if (selected) params.set('node-id', selected.node);
+  const prototypeUrl = 'https://www.figma.com/proto/w0iqpMzztA2C6vqjOgX0yk/05-SoftUni---Usability-Evaluation--Homework---Copy---Copy-?' + params.toString();
+  const frame = document.getElementById('presentation-frame');
+  frame.src = 'https://www.figma.com/embed?embed_host=share&url=' + encodeURIComponent(prototypeUrl);
+  if (selected) {
+    document.getElementById('slide-context').textContent = 'Showing selected finding: ' + selected.title;
+    document.querySelector('h1').textContent = selected.title;
+  }
+})();
+</script>
+</body></html>
