@@ -928,6 +928,22 @@
   @media(max-width:520px){.page-optimisations-section{padding-inline:16px}.ux-dashboard{grid-template-columns:1fr}.ux-dashboard-sidebar{display:none}.ux-dashboard-main{padding:25px 13px}.ux-dashboard-title-row{display:block}.ux-dashboard-search{width:min(230px,58vw)}.ux-dashboard-search-group{gap:8px}.ux-dashboard-description{max-width:270px}}
   @media(prefers-reduced-motion:reduce){.ux-dashboard-table tbody tr{transition:none}}
 
+
+  .finding-design-map { margin-top: 58px; color: #242124; }
+  .finding-design-map-heading { max-width: 720px; margin: 0 auto 26px; text-align: center; }
+  .finding-design-map-heading h3 { margin: 0 0 12px; font-size: clamp(24px,3vw,32px); line-height: 1.12; letter-spacing: -.8px; }
+  .finding-design-map-heading > p:last-child { margin: 0; color: #686168; font-size: 14px; line-height: 1.6; }
+  .finding-design-map-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .finding-map-item { padding: 21px 22px; border: 1px solid #e6e1e4; border-radius: 9px; background: #fff; }
+  .finding-map-status { display: block; margin-bottom: 12px; color: #777078; font-size: 10px; line-height: 1.4; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+  .finding-map-item h4 { margin: 0 0 8px; color: #252126; font-size: 16px; line-height: 1.3; }
+  .finding-map-item p { margin: 0; color: #655f65; font-size: 13px; line-height: 1.6; }
+  .finding-map-preserved { border-left: 3px solid #83a879; }
+  .finding-map-out { border-left: 3px solid #c9c1c7; }
+  .finding-map-limit { margin: 15px 0 0; padding: 14px 16px; border-radius: 7px; background: #f5f2f4; color: #625a62; font-size: 12px; line-height: 1.55; }
+  .finding-map-limit strong { color: #302a30; }
+  @media(max-width:700px) { .finding-design-map-grid { grid-template-columns: 1fr; } .finding-map-item { padding: 18px; } }
+
 </style>
 </head>
 <body>
@@ -1490,6 +1506,37 @@
             <article><h4>Clearer hierarchy</h4><p>The page title, supporting description and primary action are easier to scan without changing the established layout.</p></article>
             <article><h4>More readable data</h4><p>Table headings and row content receive consistent spacing and contrast, helping users compare page performance.</p></article>
             <article><h4>More distinct states</h4><p>Active, inactive and completed states use consistent labels and visual indicators rather than relying on colour alone.</p></article>
+          </div>
+
+          <div class="finding-design-map" aria-labelledby="finding-design-map-title">
+            <div class="finding-design-map-heading">
+              <p class="page-optimisations-eyebrow">Traceability · Review findings</p>
+              <h3 id="finding-design-map-title">How the proposal relates to the usability review</h3>
+              <p>The redesign is connected only to findings that are supported by the documented review preview. Findings outside this dashboard's scope are kept separate rather than presented as solved.</p>
+            </div>
+            <div class="finding-design-map-grid">
+              <article class="finding-map-item finding-map-preserved">
+                <span class="finding-map-status">01 · Good practice · Preserved</span>
+                <h4>Page-specific objective setting</h4>
+                <p>The original review recognises page-level optimisation objectives. The proposed page list keeps each optimisation associated with an individual page; this mockup does not redesign the objective-setting flow itself.</p>
+              </article>
+              <article class="finding-map-item finding-map-out">
+                <span class="finding-map-status">02 · Room to improve · Different area</span>
+                <h4>Primary call-to-action lacks emphasis</h4>
+                <p>This finding concerns the homepage's “Run a Free Report” action. It cannot be considered resolved by changes to the Page Optimisations dashboard.</p>
+              </article>
+              <article class="finding-map-item finding-map-out">
+                <span class="finding-map-status">03 · Bad · Different area</span>
+                <h4>Irrelevant optimisation recommendations</h4>
+                <p>This issue concerns the relevance of recommendations in Current Lineup. The dashboard overview does not change recommendation logic or relevance.</p>
+              </article>
+              <article class="finding-map-item finding-map-out">
+                <span class="finding-map-status">04 · Good practice · Different area</span>
+                <h4>Actionable optimisation recommendations</h4>
+                <p>The review identifies proposed solutions accompanying recommendations. That recommendation detail is outside the scope of this Page Optimisations overview.</p>
+              </article>
+            </div>
+            <p class="finding-map-limit"><strong>Scope note:</strong> The current proposal focuses on the Page Optimisations overview. It preserves the page-level context but does not claim to resolve findings 02–04 or to redesign the recommendation and homepage flows.</p>
           </div>
         </div>
       </section>
