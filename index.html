@@ -812,6 +812,55 @@
   @media(max-width:560px){.findings-showcase{padding:58px 20px 72px}.findings-head{padding:0;margin-bottom:12px}.findings-stage{grid-template-columns:1fr;min-height:0;padding:8px 0}.finding-preview-card{min-height:260px}.findings-footer{align-items:flex-start;flex-direction:column}.findings-cta{width:100%;justify-content:center}.findings-title{font-size:17px}}
   @media(prefers-reduced-motion:reduce){.finding-preview-card,.findings-cta,.findings-cta span{transition:none!important}.finding-preview-card:nth-child(n){transform:none}}
 
+
+  /* Concept exploration section */
+  .concept-exploration{position:relative;isolation:isolate;overflow:hidden;padding:100px clamp(24px,6vw,88px) 112px;background:radial-gradient(ellipse at 82% 8%,rgba(166,76,121,.18),transparent 34%),radial-gradient(ellipse at 8% 90%,rgba(94,71,132,.16),transparent 34%),#171519;border-top:1px solid rgba(220,133,173,.16)}
+  .concept-exploration:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+  .concept-inner{max-width:1220px;margin:0 auto}
+  .concept-eyebrow{margin:0 0 16px;color:#d98aac;font-size:11px;font-weight:750;letter-spacing:.18em;text-transform:uppercase}
+  .concept-title{max-width:800px;margin:0;color:#f8f4f7;font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.055em}
+  .concept-lead{max-width:720px;margin:22px 0 0;color:#bdb4bf;font-size:15px;line-height:1.75}
+  .concept-directions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:54px}
+  .concept-card{min-width:0;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:linear-gradient(155deg,rgba(255,255,255,.065),rgba(255,255,255,.018));transition:transform .28s,border-color .28s,box-shadow .28s}
+  .concept-card:hover{transform:translateY(-7px);border-color:rgba(222,133,174,.48);box-shadow:0 22px 55px rgba(0,0,0,.24)}
+  .concept-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+  .concept-number{color:#d98aac;font-size:10px;font-weight:750;letter-spacing:.14em}
+  .concept-tag{padding:6px 9px;border-radius:999px;background:rgba(217,138,172,.11);color:#e5b3c9;font-size:9px;letter-spacing:.07em;text-transform:uppercase}
+  .concept-mock{height:190px;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:#201c24}
+  .mock-topbar{height:27px;display:flex;align-items:center;gap:5px;padding:0 10px;border-bottom:1px solid rgba(255,255,255,.08);background:#29232d}
+  .mock-dot{width:5px;height:5px;border-radius:50%;background:#a98b9d}
+  .mock-brand{margin-left:7px;color:#d8cbd5;font-size:8px;font-weight:700}
+  .mock-body{display:grid;grid-template-columns:1fr 1.1fr;gap:9px;padding:13px}
+  .mock-copyline{height:6px;margin:0 0 6px;border-radius:8px;background:#5b505e}
+  .mock-copyline.bright{width:80%;height:9px;background:#ead7e2}
+  .mock-copyline.short{width:55%}
+  .mock-cta{width:65px;height:19px;margin-top:12px;border-radius:5px;background:#bd7d9d}
+  .mock-panel{min-height:92px;padding:9px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:#2d2731}
+  .mock-stat{height:28px;margin-top:8px;border-radius:5px;background:linear-gradient(90deg,#73516a,#443342)}
+  .mock-sidebar{display:flex;flex-direction:column;gap:8px;padding:4px 0}
+  .mock-sidebar span{height:5px;width:75%;border-radius:5px;background:#554a59}
+  .mock-sidebar span:first-child{width:92%;background:#d38eac}
+  .mock-wide{grid-column:1/-1}
+  .mock-steps{display:flex;gap:6px;margin:5px 0 12px}
+  .mock-step{height:7px;flex:1;border-radius:9px;background:#514653}
+  .mock-step.active{background:#d38eac}
+  .mock-task{display:flex;align-items:center;gap:8px;margin:7px 0;padding:8px;border:1px solid rgba(255,255,255,.08);border-radius:7px;background:#2d2731}
+  .mock-check{display:grid;place-items:center;width:13px;height:13px;border-radius:4px;background:#b87999;color:#211922;font-size:9px}
+  .mock-taskline{height:5px;width:72%;border-radius:5px;background:#716474}
+  .concept-card h3{margin:19px 0 9px;color:#f7f1f5;font-size:20px;letter-spacing:-.035em}
+  .concept-card p{min-height:72px;margin:0;color:#bdb4bf;font-size:12px;line-height:1.65}
+  .concept-focus{display:flex;align-items:flex-start;gap:8px;margin-top:15px;padding-top:13px;border-top:1px solid rgba(255,255,255,.09);color:#d8b5c7;font-size:11px;line-height:1.5}
+  .concept-focus strong{color:#f0dce6}
+  .concept-decision{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center;margin-top:54px;padding:30px;border:1px solid rgba(217,138,172,.25);border-radius:22px;background:linear-gradient(120deg,rgba(139,77,112,.18),rgba(255,255,255,.025))}
+  .concept-decision h3{margin:0 0 10px;color:#f8f4f7;font-size:25px;letter-spacing:-.04em}
+  .concept-decision p{margin:0;color:#bdb4bf;font-size:13px;line-height:1.7}
+  .decision-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .decision-point{padding:13px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:rgba(20,17,23,.4);color:#e8dce5;font-size:11px;line-height:1.5}
+  .decision-point span{display:block;margin-bottom:5px;color:#d98aac;font-size:9px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+  .concept-note{margin:18px 0 0;color:#8f8490;font-size:10px;line-height:1.6}
+  @media(max-width:900px){.concept-directions{grid-template-columns:1fr 1fr}.concept-card:last-child{grid-column:1/-1}.concept-decision{grid-template-columns:1fr}}
+  @media(max-width:600px){.concept-exploration{padding:72px 20px 80px}.concept-directions{grid-template-columns:1fr;margin-top:34px}.concept-card:last-child{grid-column:auto}.concept-card p{min-height:0}.concept-decision{padding:21px}.decision-points{grid-template-columns:1fr 1fr}}
+  @media(prefers-reduced-motion:reduce){.concept-card{transition:none}.concept-card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -1241,6 +1290,78 @@
             <p class="findings-footnote">A preview of selected findings. The complete review includes all 15 findings, their evidence, usability attributes and recommendations.</p>
             <a class="findings-cta" href="usability-review.html">Explore all 15 findings <span aria-hidden="true">→</span></a>
           </div>
+        </div>
+      </section>
+
+
+      <section class="concept-exploration" aria-labelledby="concept-heading">
+        <div class="concept-inner">
+          <p class="concept-eyebrow">Design exploration · Proposed directions</p>
+          <h2 class="concept-title" id="concept-heading">Sketching potential solutions and converging on a single prototype</h2>
+          <p class="concept-lead">After identifying opportunities to improve clarity, navigation and the path from insight to action, three interface directions can be explored. Each concept prioritises a different part of the UX.Report experience.</p>
+
+          <div class="concept-directions">
+            <article class="concept-card">
+              <div class="concept-card-top"><span class="concept-number">CONCEPT 01</span><span class="concept-tag">Audit-first</span></div>
+              <div class="concept-mock" aria-label="Conceptual audit-first interface preview">
+                <div class="mock-topbar"><i class="mock-dot"></i><i class="mock-dot"></i><i class="mock-dot"></i><span class="mock-brand">UX.Report</span></div>
+                <div class="mock-body">
+                  <div><div class="mock-copyline bright"></div><div class="mock-copyline"></div><div class="mock-copyline short"></div><div class="mock-cta"></div></div>
+                  <div class="mock-panel"><div class="mock-copyline bright"></div><div class="mock-copyline"></div><div class="mock-stat"></div></div>
+                </div>
+              </div>
+              <h3>Start with the audit</h3>
+              <p>A focused landing experience that explains the product value quickly and makes the primary action — starting a free report — immediately visible.</p>
+              <div class="concept-focus"><strong>Focus</strong><span>Clear value proposition and stronger call-to-action hierarchy.</span></div>
+            </article>
+
+            <article class="concept-card">
+              <div class="concept-card-top"><span class="concept-number">CONCEPT 02</span><span class="concept-tag">Dashboard-first</span></div>
+              <div class="concept-mock" aria-label="Conceptual dashboard-first interface preview">
+                <div class="mock-topbar"><i class="mock-dot"></i><i class="mock-dot"></i><i class="mock-dot"></i><span class="mock-brand">Workspace overview</span></div>
+                <div class="mock-body">
+                  <div class="mock-sidebar"><span></span><span></span><span></span><span></span></div>
+                  <div class="mock-panel"><div class="mock-copyline bright"></div><div class="mock-copyline short"></div><div class="mock-stat"></div></div>
+                  <div class="mock-panel mock-wide"><div class="mock-copyline"></div><div class="mock-copyline short"></div></div>
+                </div>
+              </div>
+              <h3>Make insights visible</h3>
+              <p>A dashboard-led direction that brings reports, key metrics and recommended actions into one organised workspace.</p>
+              <div class="concept-focus"><strong>Focus</strong><span>Information hierarchy, scannability and a clear overview of results.</span></div>
+            </article>
+
+            <article class="concept-card">
+              <div class="concept-card-top"><span class="concept-number">CONCEPT 03</span><span class="concept-tag">Guided workflow</span></div>
+              <div class="concept-mock" aria-label="Conceptual guided workflow interface preview">
+                <div class="mock-topbar"><i class="mock-dot"></i><i class="mock-dot"></i><i class="mock-dot"></i><span class="mock-brand">Your optimisation plan</span></div>
+                <div class="mock-body">
+                  <div class="mock-wide"><div class="mock-steps"><i class="mock-step active"></i><i class="mock-step active"></i><i class="mock-step"></i><i class="mock-step"></i></div>
+                    <div class="mock-task"><i class="mock-check">✓</i><i class="mock-taskline"></i></div>
+                    <div class="mock-task"><i class="mock-check">✓</i><i class="mock-taskline" style="width:54%"></i></div>
+                    <div class="mock-task"><i class="mock-check"></i><i class="mock-taskline" style="width:68%"></i></div>
+                  </div>
+                </div>
+              </div>
+              <h3>Guide every next step</h3>
+              <p>A step-by-step experience that connects the audit, interpretation of findings and optimisation tasks in a more understandable journey.</p>
+              <div class="concept-focus"><strong>Focus</strong><span>Progress visibility, guidance and continuity between stages.</span></div>
+            </article>
+          </div>
+
+          <div class="concept-decision">
+            <div>
+              <p class="concept-eyebrow">Proposed design direction</p>
+              <h3>One experience, combining the strongest ideas</h3>
+              <p>The proposed prototype brings together a prominent audit entry point, a structured dashboard and a guided path from findings to actionable optimisation.</p>
+            </div>
+            <div class="decision-points">
+              <div class="decision-point"><span>From concept 01</span>Visible primary action and clear product value</div>
+              <div class="decision-point"><span>From concept 02</span>Organised dashboard and readable information</div>
+              <div class="decision-point"><span>From concept 03</span>Step-by-step guidance and progress feedback</div>
+              <div class="decision-point"><span>Outcome</span>A coherent journey from audit to optimisation</div>
+            </div>
+          </div>
+          <p class="concept-note">These are exploratory design directions created for this case study. They illustrate a proposed design rationale and are not presented as outcomes of user testing or a documented historical selection process.</p>
         </div>
       </section>
 
