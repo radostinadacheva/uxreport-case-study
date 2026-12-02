@@ -1246,6 +1246,35 @@
 
 <script>
 (() => {
+  const storageKey = 'uxreport-case-study-scroll-y';
+  const presentationLinks = document.querySelectorAll('a[href*="usability-review.html"]');
+
+  presentationLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      sessionStorage.setItem(storageKey, String(window.scrollY));
+    });
+  });
+
+  window.addEventListener('pageshow', event => {
+    // Let the browser handle its own back-forward cache restoration.
+    if (event.persisted) return;
+
+    const savedPosition = sessionStorage.getItem(storageKey);
+    if (savedPosition === null) return;
+
+    sessionStorage.removeItem(storageKey);
+    const y = Number(savedPosition);
+    if (!Number.isFinite(y)) return;
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => window.scrollTo(0, y));
+    });
+  });
+})();
+</script>
+
+<script>
+(() => {
   const svg = document.querySelector('.atomic-diagram');
   if (!svg || svg.dataset.interactionsReady) return;
   svg.dataset.interactionsReady = 'true';
