@@ -860,6 +860,74 @@
   @media(max-width:900px){.concept-directions{grid-template-columns:1fr 1fr}.concept-card:last-child{grid-column:1/-1}.concept-decision{grid-template-columns:1fr}}
   @media(max-width:600px){.concept-exploration{margin-top:82px;padding:0 20px 20px}.concept-directions{grid-template-columns:1fr;margin-top:32px}.concept-card:last-child{grid-column:auto}.concept-card p{min-height:0}.concept-decision{padding:22px 0}.decision-points{grid-template-columns:1fr 1fr}}
   @media(prefers-reduced-motion:reduce){.concept-card{transition:none}.concept-card:hover{transform:none}}
+
+  /* Focused UX proposal: Page Optimisations */
+  .page-optimisations-section{width:100%;margin:112px auto 0;padding:0 24px;color:#171717}
+  .page-optimisations-inner{width:min(1120px,100%);margin:0 auto}
+  .page-optimisations-heading{text-align:center;max-width:760px;margin:0 auto 38px}
+  .page-optimisations-eyebrow{margin:0 0 16px;color:#a95173;font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+  .page-optimisations-title{margin:0;color:#171717;font-size:clamp(29px,3.8vw,42px);line-height:1.12;letter-spacing:-1.25px;font-weight:750}
+  .page-optimisations-lead{max-width:680px;margin:17px auto 0;color:#555;font-size:16px;line-height:1.55}
+  .ux-dashboard{display:grid;grid-template-columns:172px minmax(0,1fr);min-height:570px;overflow:hidden;border:1px solid #34343a;border-radius:12px;background:#171719;color:#f5f5f6;box-shadow:0 22px 55px rgba(0,0,0,.14);font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+  .ux-dashboard-sidebar{display:flex;flex-direction:column;min-width:0;padding:22px 14px 16px;background:#09090b;border-right:1px solid #28282d}
+  .ux-dashboard-brand{display:flex;align-items:center;gap:8px;margin:0 0 48px;padding:0 4px;color:#f4f4f4;font-size:12px;font-weight:550}
+  .ux-dashboard-mark{width:12px;height:12px;border:1px solid #aaa;border-radius:3px;transform:rotate(45deg)}
+  .ux-dashboard-nav{display:grid;gap:7px}
+  .ux-dashboard-nav a{display:flex;align-items:center;min-height:34px;padding:0 10px;border-radius:5px;color:#a8a8ae;text-decoration:none;font-size:11px}
+  .ux-dashboard-nav a[aria-current=page]{position:relative;background:#202024;color:#fff}
+  .ux-dashboard-nav a[aria-current=page]::before{content:"";position:absolute;left:-14px;top:7px;bottom:7px;width:2px;background:#d9d9dd}
+  .ux-dashboard-sidebar-bottom{display:grid;gap:5px;margin-top:auto;padding-top:22px;border-top:1px solid #242428}
+  .ux-dashboard-sidebar-bottom span{padding:7px 8px;color:#aaaab0;font-size:10px}
+  .ux-dashboard-user{display:flex;align-items:center;gap:8px;margin-top:16px;padding:9px 5px 0;border-top:1px solid #242428}
+  .ux-dashboard-avatar{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#a98d7d;color:#171719;font-size:10px;font-weight:750}
+  .ux-dashboard-user small{display:block;color:#a5a5aa;font-size:9px;line-height:1.4}
+  .ux-dashboard-user strong{display:block;color:#f3f3f4;font-size:10px;font-weight:550}
+  .ux-dashboard-main{min-width:0;padding:48px clamp(18px,4vw,54px) 36px}
+  .ux-dashboard-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .ux-dashboard-main h3{margin:0;color:#f7f7f8;font-size:clamp(22px,2.4vw,27px);font-weight:550;letter-spacing:-.7px}
+  .ux-dashboard-description{margin:9px 0 0;color:#a2a2a8;font-size:10px;line-height:1.5}
+  .ux-dashboard-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:34px 0 19px}
+  .ux-dashboard-search-group{display:flex;align-items:center;gap:13px;min-width:0}
+  .ux-dashboard-search{display:flex;align-items:center;gap:9px;width:min(250px,32vw);height:34px;padding:0 11px;border:1px solid #3b3b42;border-radius:6px;color:#aaaab1;font-size:10px}
+  .ux-dashboard-search kbd{margin-left:auto;padding:2px 4px;border:1px solid #44444b;border-radius:3px;color:#aaaab1;font:inherit;white-space:nowrap}
+  .ux-dashboard-advanced{color:#b5b5bb;font-size:10px;white-space:nowrap}
+  .ux-dashboard-add{flex:0 0 auto;min-height:34px;padding:0 13px;border:0;border-radius:20px;background:#f0f0f1;color:#171719;font-size:10px;font-weight:650}
+  .ux-dashboard-table-wrap{overflow-x:auto;border:1px solid #39393f;border-radius:6px}
+  .ux-dashboard-table{width:100%;min-width:700px;border-collapse:collapse;text-align:left}
+  .ux-dashboard-table th{height:34px;padding:0 11px;background:#202024;color:#aeb0b6;font-size:9px;font-weight:500;white-space:nowrap}
+  .ux-dashboard-table td{height:66px;padding:9px 11px;border-top:1px solid #34343a;color:#b8b8be;font-size:9px;white-space:nowrap}
+  .ux-dashboard-table tbody tr{transition:background .18s ease}
+  .ux-dashboard-table tbody tr:hover{background:#202024}
+  .ux-dashboard-table td:first-child{width:125px}
+  .ux-dashboard-table td:nth-child(2){color:#d2d2d6}
+  .ux-dashboard-url{display:inline-block;max-width:190px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;color:#aeb0b6}
+  .ux-thumb{position:relative;display:block;width:70px;height:39px;overflow:hidden;border-radius:5px;background:linear-gradient(145deg,#dedbd4,#f6f4ee 48%,#b4aaa0)}
+  .ux-thumb::before{content:"";position:absolute;left:7px;right:7px;top:6px;height:5px;background:#353333;border-radius:2px;box-shadow:0 9px 0 #aaa39c,0 18px 0 #d1cbc3}
+  .ux-thumb::after{content:"";position:absolute;right:9px;top:15px;width:17px;height:19px;border-radius:2px;background:linear-gradient(135deg,#82766c,#e1d6c9)}
+  .ux-thumb.product{background:linear-gradient(110deg,#e9e5dd 0 44%,#c6b8a8 44% 46%,#f7f5ef 46%)}
+  .ux-thumb.product::after{right:18px;width:12px;height:24px;top:10px;border-radius:7px 7px 3px 3px;background:#81776d}
+  .ux-thumb.landing{background:linear-gradient(110deg,#ddd9d1,#f3f1ec)}
+  .ux-thumb.landing::after{right:7px;width:24px;height:24px;top:8px;background:linear-gradient(135deg,#b3a28f,#62594f)}
+  .ux-status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:14px;background:#292d22;color:#b5d77e;font-size:9px}
+  .ux-status::before{content:"";width:5px;height:5px;border-radius:50%;background:#9bd65e}
+  .ux-status.inactive{background:#242427;color:#a4a4aa}
+  .ux-status.inactive::before{background:#77777e}
+  .ux-status.complete{background:#29272b;color:#c5b7c1}
+  .ux-status.complete::before{background:#b4a1b0}
+  .ux-change{display:inline-block;padding:4px 8px;border-radius:12px;background:#263321;color:#a9d77c;font-size:9px}
+  .ux-change.positive{background:#49351f;color:#f0bb78}
+  .ux-change.neutral{background:#29292d;color:#b4b4ba}
+  .ux-view{min-width:47px;height:27px;border:1px solid #45454c;border-radius:16px;background:#303035;color:#f0f0f2;font-size:9px}
+  .ux-dashboard-note{display:flex;gap:12px;align-items:flex-start;margin:22px 0 0;padding:15px 17px;border-left:3px solid #a95173;background:#f7f3f5;color:#444;font-size:13px;line-height:1.5}
+  .ux-dashboard-note strong{color:#171717}
+  .page-optimisations-rationale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0}
+  .page-optimisations-rationale article{padding:18px 18px 17px;border:1px solid #e6e1e3;border-radius:8px;background:#fff}
+  .page-optimisations-rationale h4{margin:0 0 8px;color:#171717;font-size:14px;font-weight:700}
+  .page-optimisations-rationale p{margin:0;color:#666;font-size:12px;line-height:1.55}
+  @media(max-width:760px){.ux-dashboard{grid-template-columns:125px minmax(0,1fr)}.ux-dashboard-main{padding:30px 18px}.ux-dashboard-tools{align-items:flex-start;flex-direction:column}.ux-dashboard-add{align-self:flex-end}.page-optimisations-rationale{grid-template-columns:1fr}}
+  @media(max-width:520px){.page-optimisations-section{padding-inline:16px}.ux-dashboard{grid-template-columns:1fr}.ux-dashboard-sidebar{display:none}.ux-dashboard-main{padding:25px 13px}.ux-dashboard-title-row{display:block}.ux-dashboard-search{width:min(230px,58vw)}.ux-dashboard-search-group{gap:8px}.ux-dashboard-description{max-width:270px}}
+  @media(prefers-reduced-motion:reduce){.ux-dashboard-table tbody tr{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1292,6 +1360,66 @@
         </div>
       </section>
 
+
+      
+      <section class="page-optimisations-section" aria-labelledby="page-optimisations-heading">
+        <div class="page-optimisations-inner">
+          <div class="page-optimisations-heading">
+            <p class="page-optimisations-eyebrow">Focused redesign · Page Optimisations</p>
+            <h2 class="page-optimisations-title" id="page-optimisations-heading">A clearer overview of page optimisations</h2>
+            <p class="page-optimisations-lead">The redesign keeps the original UX.Report dashboard structure and visual language, while refining readability, hierarchy and the visibility of key actions.</p>
+          </div>
+
+          <div class="ux-dashboard" role="region" aria-label="Proposed UX.Report Page Optimisations dashboard">
+            <aside class="ux-dashboard-sidebar">
+              <div class="ux-dashboard-brand"><span class="ux-dashboard-mark" aria-hidden="true"></span> UXReport</div>
+              <nav class="ux-dashboard-nav" aria-label="Main navigation">
+                <a href="#page-optimisations-heading">Overview</a>
+                <a href="#page-optimisations-heading" aria-current="page">Page Optimisations</a>
+                <a href="#page-optimisations-heading">Tests</a>
+                <a href="#page-optimisations-heading">Personalize</a>
+              </nav>
+              <div class="ux-dashboard-sidebar-bottom"><span>▧ &nbsp; Documentation</span><span>◉ &nbsp; Support</span><span>▣ &nbsp; Billing</span></div>
+              <div class="ux-dashboard-user"><span class="ux-dashboard-avatar">J</span><span><strong>John</strong><small>john@example.com</small></span></div>
+            </aside>
+
+            <div class="ux-dashboard-main">
+              <div class="ux-dashboard-title-row">
+                <div><h3>Page Optimisations</h3><p class="ux-dashboard-description">A list of all your optimisations. Search and open a page to review its details.</p></div>
+              </div>
+              <div class="ux-dashboard-tools">
+                <div class="ux-dashboard-search-group">
+                  <div class="ux-dashboard-search" role="search"><span aria-hidden="true">⌕</span><span>Search page or optimisation ID</span><kbd>⌘ K</kbd></div>
+                  <span class="ux-dashboard-advanced">♙ &nbsp; Advanced Search</span>
+                </div>
+                <button class="ux-dashboard-add" type="button">＋ &nbsp; Add new page to optimize</button>
+              </div>
+              <div class="ux-dashboard-table-wrap">
+                <table class="ux-dashboard-table">
+                  <thead><tr><th scope="col">Page</th><th scope="col">Type</th><th scope="col">URL</th><th scope="col">Variants</th><th scope="col">Conversions</th><th scope="col">Engagements</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="ux-thumb" aria-label="Homepage preview" role="img"></span></td><td>Homepage</td><td><span class="ux-dashboard-url">https://www.gymshark.com/products/gymshark-...</span></td><td>8</td><td><span class="ux-change positive">+2.03%</span></td><td>82.66%</td><td><span class="ux-status">Active</span></td><td><button class="ux-view" type="button" aria-label="View Homepage optimisation">View</button></td></tr>
+                    <tr><td><span class="ux-thumb product" aria-label="Product page preview" role="img"></span></td><td>Product Page</td><td><span class="ux-dashboard-url">https://www.gymshark.com/products/gymshark-...</span></td><td>8</td><td><span class="ux-change">+28.06%</span></td><td>82.66%</td><td><span class="ux-status">Active</span></td><td><button class="ux-view" type="button" aria-label="View product page optimisation">View</button></td></tr>
+                    <tr><td><span class="ux-thumb product" aria-label="Product page preview" role="img"></span></td><td>Product Page</td><td><span class="ux-dashboard-url">https://www.gymshark.com/products/gymshark-...</span></td><td>8</td><td><span class="ux-change">+28.06%</span></td><td>82.66%</td><td><span class="ux-status">Active</span></td><td><button class="ux-view" type="button" aria-label="View product page optimisation">View</button></td></tr>
+                    <tr><td><span class="ux-thumb product" aria-label="Product page preview" role="img"></span></td><td>Product Page</td><td><span class="ux-dashboard-url">https://www.gymshark.com/products/gymshark-...</span></td><td>8</td><td><span class="ux-change neutral">+1.03%</span></td><td>82.66%</td><td><span class="ux-status inactive">Inactive</span></td><td><button class="ux-view" type="button" aria-label="View inactive product page optimisation">View</button></td></tr>
+                    <tr><td><span class="ux-thumb product" aria-label="Product page preview" role="img"></span></td><td>Product Page</td><td><span class="ux-dashboard-url">https://www.gymshark.com/products/gymshark-...</span></td><td>8</td><td><span class="ux-change neutral">+230.03%</span></td><td>82.66%</td><td><span class="ux-status inactive">Inactive</span></td><td><button class="ux-view" type="button" aria-label="View inactive product page optimisation">View</button></td></tr>
+                    <tr><td><span class="ux-thumb product" aria-label="Product page preview" role="img"></span></td><td>Product Page</td><td><span class="ux-dashboard-url">https://www.gymshark.com/products/gymshark-...</span></td><td>8</td><td><span class="ux-change neutral">+23.03%</span></td><td>82.66%</td><td><span class="ux-status inactive">Inactive</span></td><td><button class="ux-view" type="button" aria-label="View inactive product page optimisation">View</button></td></tr>
+                    <tr><td><span class="ux-thumb landing" aria-label="Landing page preview" role="img"></span></td><td>Landing Page</td><td><span class="ux-dashboard-url">https://www.gymshark.com/products/gymshark-...</span></td><td>8</td><td><span class="ux-change positive">+2.03%</span></td><td>82.66%</td><td><span class="ux-status complete">Complete</span></td><td><button class="ux-view" type="button" aria-label="View completed landing page optimisation">View</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="ux-dashboard-note"><strong>Design rationale</strong><span>The original dark dashboard, navigation, search, Advanced Search, add-page action and optimisation table are retained. The proposal focuses on clearer text contrast, more consistent spacing, distinct status and conversion indicators, and accessible labels for table actions.</span></div>
+
+          <div class="page-optimisations-rationale">
+            <article><h4>Clearer hierarchy</h4><p>The page title, supporting description and primary action are easier to scan without changing the established layout.</p></article>
+            <article><h4>More readable data</h4><p>Table headings and row content receive consistent spacing and contrast, helping users compare page performance.</p></article>
+            <article><h4>More distinct states</h4><p>Active, inactive and completed states use consistent labels and visual indicators rather than relying on colour alone.</p></article>
+          </div>
+        </div>
+      </section>
 
       <section class="concept-exploration" aria-labelledby="concept-heading">
         <div class="concept-inner">
