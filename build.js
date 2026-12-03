@@ -4,7 +4,7 @@ const path = require("node:path");
 const root = __dirname;
 const partsDir = path.join(root, "assets", "video-parts");
 const parts = fs.readdirSync(partsDir)
-  .filter((name) => /^part-\\d{3}\\.txt$/.test(name))
+  .filter((name) => /^part-\d{3}\.txt$/.test(name))
   .sort();
 
 if (parts.length === 0) throw new Error("No video parts found.");
