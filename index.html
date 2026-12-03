@@ -1142,6 +1142,41 @@
   @media(prefers-reduced-motion:reduce){.lp-page *{scroll-behavior:auto!important;transition:none!important}}
 
 </style>
+<style id="uxref-landing-styles">
+.uxref-shell{width:min(1054px,100%);border-radius:0;background:#000;border:0;box-shadow:none}
+.uxref-shell .landing-prototype-topbar{height:28px;background:#111;border:0;color:#777;font-size:9px}
+.uxref-shell .prototype-window-dots{position:absolute;left:12px;display:flex;gap:5px}
+.uxref-shell .prototype-window-dots i{width:6px;height:6px;border-radius:50%;background:#666}
+.uxref-viewport{height:650px;background:#000;scrollbar-color:#555 #080808}
+.uxref-page{min-height:650px;background:#000;color:#f5f5f5;font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+.uxref-page *{box-sizing:border-box}.uxref-page a{text-decoration:none;color:inherit}
+.uxref-header{height:42px;width:100%;margin:auto;padding:0 17.2% 0 3.2%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:25px}
+.uxref-logo{width:24px;height:27px;display:flex;align-items:center}.uxref-logo svg{width:24px;height:24px;fill:none;stroke:#c9c9c9;stroke-width:1.15;stroke-linecap:round}
+.uxref-nav{display:flex;align-items:center;gap:23px;white-space:nowrap}.uxref-nav a,.uxref-account>a{font-size:10px;color:#a6a6aa;transition:color .18s ease}
+.uxref-nav a:hover,.uxref-account>a:first-child:hover{color:#fff}.uxref-nav span{padding-left:3px;color:#888}
+.uxref-account{display:flex;align-items:center;justify-content:flex-end;gap:19px;white-space:nowrap}
+.uxref-account .uxref-register{padding:7px 13px;border-radius:5px;background:#55565b;color:#fff;transition:background .18s ease,transform .18s ease}
+.uxref-account .uxref-register:hover{background:#707177;transform:translateY(-1px)}
+.uxref-main{width:min(100%,760px);margin:22px auto 0;padding:0 20px;text-align:center}
+.uxref-rating{height:25px;width:max-content;margin:0 auto 18px;padding:3px 8px;display:flex;align-items:center;gap:6px;border:1px solid #38383b;border-radius:20px;background:#080808}
+.uxref-google{width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:#eee;color:#333;font-size:11px;font-weight:800}
+.uxref-stars{font-size:12px;letter-spacing:0;color:#f5d33e}.uxref-rating-text{font-size:8px;color:#b9b9bd}
+.uxref-main h1{margin:0 auto;color:#f7f7f7;font-size:clamp(34px,4vw,40px);font-weight:450;line-height:1.04;letter-spacing:-1.9px}
+.uxref-description{margin:16px auto 15px;color:#aeb0b6;font-size:13px;line-height:1.48;font-weight:400}
+.uxref-form{width:322px;max-width:100%;margin:0 auto;padding:5px;display:grid;grid-template-columns:1fr;gap:0;text-align:left;border-radius:8px;background:#242426}
+.uxref-form label{padding:0 0 1px;color:#f4f4f4;font-size:11px;font-weight:600}
+.uxref-form input{height:27px;padding:0;border:0;outline:0;background:transparent;color:#fff;font-size:10px}
+.uxref-form input::placeholder{color:#777}
+.uxref-form button{height:32px;margin-top:3px;border:0;border-radius:5px;background:#dff09a;color:#161616;font-size:9px;font-weight:700;cursor:pointer;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+.uxref-form button:hover{background:#eaffae;transform:translateY(-1px);box-shadow:0 5px 15px rgba(223,240,154,.16)}
+.uxref-social-proof{display:flex;justify-content:center;align-items:center;gap:9px;margin:25px auto 0}
+.uxref-avatars{display:flex;padding-left:4px}.uxref-avatars img{width:25px;height:25px;margin-left:-4px;border:2px solid #151515;border-radius:50%;object-fit:cover}
+.uxref-social-proof p{margin:0;text-align:left;color:#aeb0b6;font-size:9px;line-height:1.4}.uxref-social-proof strong{font-weight:500;color:#bfc0c4}
+.uxref-feedback{min-height:14px;margin:7px 0 0;color:#dff09a;font-size:9px}
+@media(max-width:650px){.uxref-viewport{height:620px}.uxref-header{height:auto;min-height:54px;padding:8px 16px;grid-template-columns:26px 1fr auto;gap:10px}.uxref-nav{justify-content:center;gap:10px}.uxref-nav a{font-size:8px}.uxref-account{gap:9px}.uxref-account>a{font-size:9px}.uxref-account .uxref-register{padding:6px 9px}.uxref-main{margin-top:32px;padding:0 15px}.uxref-main h1{font-size:clamp(30px,7vw,38px);letter-spacing:-1.4px}.uxref-description{max-width:430px;font-size:12px}.uxref-desktop-break{display:none}.uxref-social-proof{margin-top:23px}}
+@media(max-width:390px){.uxref-nav{gap:7px}.uxref-nav a{font-size:7px}.uxref-header{gap:6px}.uxref-account{gap:6px}}
+@media(prefers-reduced-motion:reduce){.uxref-page *{transition:none!important}}
+</style>
 </head>
 <body>
   <main class="hero">
@@ -1653,80 +1688,36 @@
     <h2 class="concept-title" id="dashboard-product-heading">From usability findings to a refined UX.Report experience</h2>
     <p class="concept-lead">Building on the selected concept, we refined the landing page to address the issues identified during the usability review — making the product easier to understand, strengthening the primary call to action, and showing visitors what they can expect from the platform.</p>
   </div>
-
-  <div class="landing-prototype-shell" aria-label="Interactive preview of the redesigned UX.Report landing page">
-    <div class="landing-prototype-topbar">
-      <div class="prototype-window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-      <span>ux.report</span>
-      <span class="prototype-topbar-label">Interactive landing page prototype</span>
-    </div>
-    <div class="landing-prototype-viewport" tabindex="0" aria-label="Scroll inside to explore the redesigned landing page">
-      <div class="lp-page">
-        <header class="lp-nav">
-          <a class="lp-brand" href="#lp-home" aria-label="UX.Report home"><span class="lp-brand-mark">✳</span> UX.Report</a>
-          <nav aria-label="Prototype navigation">
-            <a href="#lp-product">Product</a><a href="#lp-benefits">Benefits</a><a href="#lp-how">How it works</a>
+  <div class="landing-prototype-shell uxref-shell" aria-label="Interactive UX.Report landing page prototype">
+    <div class="landing-prototype-topbar"><div class="prototype-window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>ux.report · Landing page</span></div>
+    <div class="landing-prototype-viewport uxref-viewport" tabindex="0" aria-label="Scrollable landing page prototype">
+      <div class="uxref-page" id="uxref-home">
+        <header class="uxref-header">
+          <a class="uxref-logo" href="#uxref-home" aria-label="UX.Report home"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M7 7c5-5 9 2 13 7l7 8c2 3-2 7-5 5-4-3-7-8-11-12L7 10c-1-1-1-2 0-3Z"/><path d="M27 7c-5-5-9 2-13 7l-7 8c-2 3 2 7 5 5 4-3 7-8 11-12l4-5c1-1 1-2 0-3Z"/></svg></a>
+          <nav class="uxref-nav" aria-label="Main navigation">
+            <a href="#uxref-features">Features <span>⌄</span></a><a href="#uxref-use-cases">Use Cases</a><a href="#uxref-pricing">Pricing</a><a href="#uxref-company">Company <span>⌄</span></a>
           </nav>
-          <a class="lp-nav-cta" href="#lp-audit">Run a Free Report <span>↗</span></a>
+          <div class="uxref-account"><a href="#uxref-login">Login</a><a class="uxref-register" href="#uxref-register">Register</a></div>
         </header>
-
-        <main>
-          <section class="lp-hero" id="lp-home">
-            <div class="lp-hero-copy">
-              <p class="lp-kicker"><span></span> WEBSITE OPTIMIZATION, MADE CLEAR</p>
-              <h3>Turn your website into your <em>best-performing</em> asset.</h3>
-              <p class="lp-hero-description">UX.Report analyses your website, uncovers usability and conversion issues, and gives you clear recommendations to improve performance.</p>
-              <div class="lp-hero-actions">
-                <a class="lp-primary-button" href="#lp-audit">Run a Free Report <span>→</span></a>
-                <a class="lp-text-link" href="#lp-product">Explore the platform <span>↓</span></a>
-              </div>
-              <div class="lp-proof"><div class="lp-mini-avatars"><i>J</i><i>M</i><i>A</i><i>S</i></div><p><strong>2,200+ teams</strong><br/>optimise their websites with UX.Report</p></div>
+        <main class="uxref-main">
+          <div class="uxref-rating"><span class="uxref-google">G</span><span class="uxref-stars">★★★★★</span><span class="uxref-rating-text">4.9 RATING</span></div>
+          <h1>AI-Powered<br>Website Optimization Assistant</h1>
+          <p class="uxref-description">UXReport is your instant audit assistant—automatically detecting<br class="uxref-desktop-break"> design and marketing weaknesses based on industry best practices,<br class="uxref-desktop-break"> and providing immediate, expert-level recommendations</p>
+          <form class="uxref-form"><label for="uxref-url">Website URL</label><input id="uxref-url" type="url" placeholder="e.g. https://ux.report" required><button type="submit">Run a Free Report →</button></form>
+          <div class="uxref-social-proof">
+            <div class="uxref-avatars" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=96&h=96&fit=crop&crop=faces" alt="">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces" alt="">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=96&h=96&fit=crop&crop=faces" alt="">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=96&h=96&fit=crop&crop=faces" alt="">
             </div>
-            <div class="lp-hero-art" aria-label="Preview of the UX.Report analytics dashboard">
-              <div class="lp-glow"></div>
-              <div class="lp-dash-window">
-                <div class="lp-dash-sidebar"><b>✳ UXReport</b><span class="selected">Overview</span><span>Page Optimisations</span><span>Tests</span><span>Personalize</span></div>
-                <div class="lp-dash-content">
-                  <div class="lp-dash-heading"><div><small>WEBSITE OVERVIEW</small><strong>Page Performance</strong></div><span class="lp-live"><i></i> Live data</span></div>
-                  <div class="lp-stat-grid">
-                    <div><small>Impressions</small><b>22,863</b><em>↑ 14%</em></div>
-                    <div><small>Engagement</small><b>12,386</b><em>↑ 22%</em></div>
-                    <div><small>Conversions</small><b>240</b><em>↑ 33%</em></div>
-                  </div>
-                  <div class="lp-chart"><div class="lp-chart-head"><b>Performance overview</b><span>Last 30 days⌄</span></div><div class="lp-chart-bars"><i style="height:34%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:76%"></i><i style="height:68%"></i><i style="height:91%"></i><i style="height:82%"></i><i style="height:100%"></i><i style="height:88%"></i><i style="height:96%"></i></div></div>
-                  <div class="lp-recommendation"><span>✦</span><div><b>Optimisation opportunity detected</b><small>Improve the visibility of your primary call to action.</small></div><label>View</label></div>
-                </div>
-              </div>
-              <div class="lp-floating-score"><small>WEBSITE SCORE</small><b>86<span>/100</span></b><em>↑ 12 points this month</em></div>
-            </div>
-          </section>
-
-          <section class="lp-product-intro" id="lp-product">
-            <p class="lp-section-kicker">A CLEARER VIEW OF YOUR WEBSITE</p>
-            <h4>Everything you need to make<br/><em>smarter optimisation decisions.</em></h4>
-            <p>From the first audit to actionable next steps, UX.Report brings your website’s performance and improvement opportunities into one focused workspace.</p>
-          </section>
-          <section class="lp-benefits" id="lp-benefits">
-            <article><span>01</span><div class="lp-benefit-icon">⌕</div><h5>Find what holds you back</h5><p>Identify usability barriers and design issues that make it harder for visitors to take action.</p><a href="#lp-audit">Discover opportunities ↗</a></article>
-            <article><span>02</span><div class="lp-benefit-icon">▤</div><h5>Understand performance</h5><p>See key metrics and page-level insights in one clear, easy-to-read dashboard.</p><a href="#lp-audit">Explore your data ↗</a></article>
-            <article><span>03</span><div class="lp-benefit-icon">✧</div><h5>Know what to improve</h5><p>Get prioritised recommendations that turn findings into practical next steps.</p><a href="#lp-audit">See recommendations ↗</a></article>
-          </section>
-          <section class="lp-how" id="lp-how">
-            <div><p class="lp-section-kicker">GET STARTED IN THREE STEPS</p><h4>From URL to <em>action plan.</em></h4><p>No complicated setup. Start with your website and let UX.Report guide your next move.</p></div>
-            <ol><li><b>01</b><span><strong>Enter your website URL</strong><small>Start with the page you want to understand better.</small></span></li><li><b>02</b><span><strong>Review your results</strong><small>Explore performance insights and detected issues.</small></span></li><li><b>03</b><span><strong>Apply recommendations</strong><small>Prioritise improvements and optimise with confidence.</small></span></li></ol>
-          </section>
-          <section class="lp-final-cta" id="lp-audit">
-            <p class="lp-section-kicker">YOUR NEXT IMPROVEMENT STARTS HERE</p>
-            <h4>Ready to see what your website<br/>could do <em>better?</em></h4>
-            <p>Run your first report and uncover opportunities to improve your website.</p>
-            <form class="lp-audit-form"><label class="sr-only" for="lp-url">Website URL</label><input id="lp-url" type="url" placeholder="Enter your website URL (e.g. https://example.com)" required/><button type="submit">Run a Free Report <span>→</span></button></form>
-            <small class="lp-form-feedback" aria-live="polite">Free website report · No credit card required</small>
-          </section>
+            <p><strong>2,200+ Designers, Marketers, Agencies, and</strong><br>Teams Optimize websites with UXReport</p>
+          </div>
+          <p class="uxref-feedback" aria-live="polite"></p>
         </main>
-        <footer class="lp-footer"><a class="lp-brand" href="#lp-home"><span class="lp-brand-mark">✳</span> UX.Report</a><span>Make every website experience count.</span><a href="#lp-home">Back to top ↑</a></footer>
       </div>
     </div>
-    <p class="prototype-hint"><span>↕</span> Scroll inside the preview to explore the full landing page</p>
+    <p class="prototype-hint"><span>↕</span> Scroll inside the preview to explore the landing page</p>
   </div>
 </section>
 
@@ -1893,25 +1884,16 @@
 
 <script>
 (() => {
- const root=document.querySelector('.landing-prototype-shell');
+ const root=document.querySelector('.uxref-shell');
  if(!root || root.dataset.ready) return;
  root.dataset.ready='true';
- const form=root.querySelector('.lp-audit-form');
- const input=root.querySelector('#lp-url');
- const feedback=root.querySelector('.lp-form-feedback');
+ const form=root.querySelector('.uxref-form');
+ const input=root.querySelector('#uxref-url');
+ const feedback=root.querySelector('.uxref-feedback');
  form?.addEventListener('submit',event=>{
    event.preventDefault();
    if(!input.checkValidity()){input.reportValidity();return;}
-   feedback.textContent='Thanks! This is a visual prototype — report generation is not connected yet.';
-   feedback.style.color='#d8f28a';
- });
- root.querySelectorAll('a[href^="#lp-"]').forEach(link=>{
-   link.addEventListener('click',event=>{
-     const target=root.querySelector(link.getAttribute('href'));
-     if(!target)return;
-     event.preventDefault();
-     target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-   });
+   feedback.textContent='This is an interactive visual prototype. Report generation is not connected yet.';
  });
 })();
 </script>
