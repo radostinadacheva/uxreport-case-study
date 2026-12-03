@@ -52,12 +52,11 @@ function adjustChunkOffsets(buffer, start, end, delta) {
         const pos = payload + 8 + i * width;
         if (width === 4) {
           const value = buffer.readUInt32BE(pos);
-          if (value < delta) throw new Error("Invalid MP4 chunk offset.");
-          buffer.writeUInt32BE(value - delta, pos);
+          if (value + delta > 0xffffffff) throw new Error("MP4 chunk offset exceeds 32-bit range.");
+          buffer.writeUInt32BE(value + delta, pos);
         } else {
           const value = buffer.readBigUInt64BE(pos);
-          if (value < BigInt(delta)) throw new Error("Invalid MP4 chunk offset.");
-          buffer.writeBigUInt64BE(value - BigInt(delta), pos);
+          buffer.writeBigUInt64BE(value + BigInt(delta), pos);
         }
       }
     } else if (containerTypes.has(box.type)) {
