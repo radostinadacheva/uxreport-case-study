@@ -946,11 +946,9 @@
 
 
   /* Landing-page redesign: clearer audit entry point and product preview */
-  .hero { min-height:0; padding-bottom:170px; }
-  .hero-content { max-width:900px; margin-top:44px; }
-  .hero-title { max-width:850px; font-size:clamp(34px,4vw,52px); }
-  .hero-subtitle { max-width:650px; margin-top:20px; font-size:clamp(16px,1.5vw,19px); line-height:1.5; }
-  .audit-entry { width:min(660px,100%); margin:30px auto 0; }
+.hero-content { max-width:900px; margin-top:44px; }
+.hero-subtitle { max-width:650px; margin-top:20px; font-size:clamp(16px,1.5vw,19px); line-height:1.5; }
+  .dashboard-audit-entry { width:min(660px,100%); margin:30px auto 0; }
   .audit-entry-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; padding:7px; border:1px solid #555; border-radius:9px; background:#242424; box-shadow:0 12px 30px rgba(0,0,0,.24); }
   .audit-entry-form input { min-width:0; height:48px; padding:0 15px; border:0; outline:0; border-radius:5px; background:transparent; color:#fff; font:inherit; font-size:14px; }
   .audit-entry-form input::placeholder { color:#a6a6a6; }
@@ -960,8 +958,7 @@
   .audit-entry-form button:focus-visible { outline:3px solid #fff; outline-offset:3px; }
   .audit-entry-note { margin:10px 0 0; color:#a8a8a8; font-size:11px; line-height:1.45; }
   .audit-entry-feedback { min-height:18px; margin:7px 0 0; color:#d5ef7c; font-size:12px; }
-  .product-preview { width:min(1160px,94vw); margin:55px auto -235px; border-color:#343438; background:#171719; box-shadow:0 28px 80px rgba(0,0,0,.38); }
-  .dashboard-preview { display:grid; grid-template-columns:154px minmax(0,1fr); min-height:520px; background:#18181b; color:#f5f5f6; text-align:left; }
+.dashboard-preview { display:grid; grid-template-columns:154px minmax(0,1fr); min-height:520px; background:#18181b; color:#f5f5f6; text-align:left; }
   .preview-sidebar { display:flex; flex-direction:column; padding:22px 15px 14px; background:#09090b; border-right:1px solid #242428; }
   .preview-brand { margin:0 0 44px; color:#f5f5f6; font-size:11px; font-weight:600; }
   .preview-brand-mark { display:inline-block; width:10px; height:10px; margin-right:7px; border:1px solid #aaa; transform:rotate(45deg); }
@@ -1010,13 +1007,10 @@
   .preview-lineup-row span:last-child { color:#b7d96c; }
   .preview-caption { margin:12px 0 0; color:#9999a1; font-size:10px; line-height:1.5; text-align:center; }
   @media(max-width:700px) {
-    .hero { padding:24px 18px 125px; }
-    .hero-content { margin-top:42px; }
-    .hero-title { font-size:clamp(31px,8vw,40px); }
+.hero-title { font-size:clamp(31px,8vw,40px); }
     .audit-entry-form { grid-template-columns:1fr; }
     .audit-entry-form button { width:100%; }
-    .product-preview { width:calc(100vw - 28px); margin-top:38px; margin-bottom:-185px; }
-    .dashboard-preview { grid-template-columns:1fr; min-height:0; }
+.dashboard-preview { grid-template-columns:1fr; min-height:0; }
     .preview-sidebar { display:none; }
     .preview-main { padding:25px 16px 20px; }
     .preview-breadcrumb { margin-bottom:20px; }
@@ -1028,6 +1022,18 @@
     .preview-lineup-head span:last-child,.preview-lineup-row span:last-child { display:none; }
   }
   @media(prefers-reduced-motion:reduce) { .audit-entry-form button { transition:none; } }
+
+
+
+  .dashboard-product-section{width:100%;margin:104px auto 0;padding:72px 24px 96px;background:#111;color:#fff}
+  .dashboard-product-inner{width:min(1220px,100%);margin:0 auto}
+  .dashboard-product-heading{max-width:820px;margin:0 auto 34px;text-align:center}
+  .dashboard-product-heading .concept-eyebrow{color:#d5ef7c}
+  .dashboard-product-heading .concept-title{color:#fff}
+  .dashboard-product-heading .concept-lead{color:#c3c3c8}
+  .dashboard-product-section .dashboard-product-preview{display:block}
+  .dashboard-product-section .dashboard-audit-entry{margin:0 auto 24px}
+  @media(max-width:700px){.dashboard-product-section{margin-top:76px;padding:52px 14px 64px}}
 
 </style>
 </head>
@@ -1063,46 +1069,16 @@
       <p class="hero-subtitle">Redesigning the marketing website and post-audit experience to communicate product value more clearly, guide users through their first steps, and turn website insights into meaningful optimization.</p>
     </section>
 
-
-    <form class="audit-entry" id="audit-entry-form">
-      <div class="audit-entry-form">
-        <label class="sr-only" for="audit-url">Website URL</label>
-        <input id="audit-url" name="url" type="url" placeholder="Enter your website URL (e.g. https://example.com)" autocomplete="url" required>
-        <button type="submit">Run a Free Report <span aria-hidden="true">→</span></button>
+    <figure class="product-preview" aria-label="UX.Report product prototype shown in a browser window">
+      <div class="browser-bar" aria-hidden="true">
+        <span class="browser-dot red"></span>
+        <span class="browser-dot yellow"></span>
+        <span class="browser-dot green"></span>
       </div>
-      <p class="audit-entry-note">Start with your website URL to explore how UX.Report analyses a page and identifies opportunities for improvement.</p>
-      <p class="audit-entry-feedback" id="audit-entry-feedback" aria-live="polite"></p>
-    </form>
-    <figure class="product-preview" aria-label="Illustrative UX.Report Page Performance dashboard preview">
-      <div class="browser-bar" aria-hidden="true"><span class="browser-dot red"></span><span class="browser-dot yellow"></span><span class="browser-dot green"></span></div>
-      <div class="dashboard-preview">
-        <aside class="preview-sidebar" aria-hidden="true">
-          <div class="preview-brand"><i class="preview-brand-mark"></i>UXReport</div>
-          <nav class="preview-nav"><span>Overview</span><span class="active">Page Optimisations</span><span>Tests</span><span>Personalize</span></nav>
-          <div class="preview-sidebar-bottom"><span>♧ &nbsp; Documentation</span><span>◉ &nbsp; Support</span><span>▣ &nbsp; Billing</span></div>
-          <div class="preview-user"><span class="preview-user-avatar">J</span><span>John<small>john@example.com</small></span></div>
-        </aside>
-        <div class="preview-main">
-          <div class="preview-main-head"><h2>Page Performance</h2><span class="preview-toggle">Optimize Automatically <i></i></span></div>
-          <p class="preview-breadcrumb">Pages → gymshark → vital-seamless-tank-with...</p>
-          <div class="preview-metrics">
-            <div class="preview-metric"><span class="preview-metric-icon">◉</span><span><small class="preview-metric-label">Impressions</small><strong>22863 <em>↑ 14%</em></strong></span></div>
-            <div class="preview-metric"><span class="preview-metric-icon">◷</span><span><small class="preview-metric-label">Engagement</small><strong>12386 <em>↑ 224%</em></strong></span></div>
-            <div class="preview-metric"><span class="preview-metric-icon">◉</span><span><small class="preview-metric-label">Conversions</small><strong>240 <em>↑ 332%</em></strong></span></div>
-            <div class="preview-metric"><span class="preview-metric-icon">▤</span><span><small class="preview-metric-label">Variants</small><strong>66/100</strong></span></div>
-          </div>
-          <div class="preview-visuals">
-            <div class="preview-store" aria-hidden="true">
-              <div class="preview-store-top">Free standard shipping over $75</div><div class="preview-store-nav">Women &nbsp;&nbsp; Men &nbsp;&nbsp; Accessories</div>
-              <div class="preview-store-hero"><div class="preview-store-copy"><b>NOW LIVE: THE PERFECT LIFTER’S PANTS</b><span>SHOP NOW</span></div><div class="preview-mobile"><b>GYMSHARK</b><div></div><small>NEW IN: THE VIRAL DIPPED WAISTBAND</small></div></div>
-            </div>
-            <div class="preview-chart-wrap"><div class="preview-pie"></div><div class="preview-chart-legend"><span>Impressions</span><span>Engagement</span><span>Conversions</span></div></div>
-          </div>
-          <h3 class="preview-lineup-title">Current Lineup</h3>
-          <div class="preview-lineup"><div class="preview-lineup-head"><span>Variant</span><span>Severity</span><span>Confidence</span><span>Solution</span></div><div class="preview-lineup-row"><span>Improve product page clarity</span><span>High</span><span>94%</span><span>View solution</span></div><div class="preview-lineup-row"><span>Strengthen primary action</span><span>Medium</span><span>88%</span><span>View solution</span></div></div>
-        </div>
-      </div>
-      <figcaption class="preview-caption">Product interface preview based on the UX.Report dashboard screen. Metrics and content are shown as illustrative prototype data.</figcaption>
+      <video class="preview-image" autoplay muted loop playsinline controls>
+        <source src="video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
     </figure>
   </main>
 
@@ -1565,6 +1541,56 @@
           <p class="concept-note">These are exploratory design directions created for this case study. They illustrate a proposed design rationale and are not presented as outcomes of user testing or a documented historical selection process.</p>
         </div>
       </section>
+      <section class="dashboard-product-section" aria-labelledby="dashboard-product-heading">
+        <div class="dashboard-product-inner">
+          <div class="dashboard-product-heading">
+            <p class="concept-eyebrow">Product experience · Proposed landing page improvement</p>
+            <h2 class="concept-title" id="dashboard-product-heading">See how UX.Report turns website data into optimisation opportunities</h2>
+            <p class="concept-lead">A visual preview of the Page Performance dashboard helps visitors understand what the product does before starting their first audit.</p>
+          </div>
+          <form class="dashboard-audit-entry" id="audit-entry-form">
+      <div class="audit-entry-form">
+        <label class="sr-only" for="audit-url">Website URL</label>
+        <input id="audit-url" name="url" type="url" placeholder="Enter your website URL (e.g. https://example.com)" autocomplete="url" required>
+        <button type="submit">Run a Free Report <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="audit-entry-note">Start with your website URL to explore how UX.Report analyses a page and identifies opportunities for improvement.</p>
+      <p class="audit-entry-feedback" id="audit-entry-feedback" aria-live="polite"></p>
+    </form>
+    <figure class="dashboard-product-preview" aria-label="Illustrative UX.Report Page Performance dashboard preview">
+      <div class="browser-bar" aria-hidden="true"><span class="browser-dot red"></span><span class="browser-dot yellow"></span><span class="browser-dot green"></span></div>
+      <div class="dashboard-preview">
+        <aside class="preview-sidebar" aria-hidden="true">
+          <div class="preview-brand"><i class="preview-brand-mark"></i>UXReport</div>
+          <nav class="preview-nav"><span>Overview</span><span class="active">Page Optimisations</span><span>Tests</span><span>Personalize</span></nav>
+          <div class="preview-sidebar-bottom"><span>♧ &nbsp; Documentation</span><span>◉ &nbsp; Support</span><span>▣ &nbsp; Billing</span></div>
+          <div class="preview-user"><span class="preview-user-avatar">J</span><span>John<small>john@example.com</small></span></div>
+        </aside>
+        <div class="preview-main">
+          <div class="preview-main-head"><h2>Page Performance</h2><span class="preview-toggle">Optimize Automatically <i></i></span></div>
+          <p class="preview-breadcrumb">Pages → gymshark → vital-seamless-tank-with...</p>
+          <div class="preview-metrics">
+            <div class="preview-metric"><span class="preview-metric-icon">◉</span><span><small class="preview-metric-label">Impressions</small><strong>22863 <em>↑ 14%</em></strong></span></div>
+            <div class="preview-metric"><span class="preview-metric-icon">◷</span><span><small class="preview-metric-label">Engagement</small><strong>12386 <em>↑ 224%</em></strong></span></div>
+            <div class="preview-metric"><span class="preview-metric-icon">◉</span><span><small class="preview-metric-label">Conversions</small><strong>240 <em>↑ 332%</em></strong></span></div>
+            <div class="preview-metric"><span class="preview-metric-icon">▤</span><span><small class="preview-metric-label">Variants</small><strong>66/100</strong></span></div>
+          </div>
+          <div class="preview-visuals">
+            <div class="preview-store" aria-hidden="true">
+              <div class="preview-store-top">Free standard shipping over $75</div><div class="preview-store-nav">Women &nbsp;&nbsp; Men &nbsp;&nbsp; Accessories</div>
+              <div class="preview-store-hero"><div class="preview-store-copy"><b>NOW LIVE: THE PERFECT LIFTER’S PANTS</b><span>SHOP NOW</span></div><div class="preview-mobile"><b>GYMSHARK</b><div></div><small>NEW IN: THE VIRAL DIPPED WAISTBAND</small></div></div>
+            </div>
+            <div class="preview-chart-wrap"><div class="preview-pie"></div><div class="preview-chart-legend"><span>Impressions</span><span>Engagement</span><span>Conversions</span></div></div>
+          </div>
+          <h3 class="preview-lineup-title">Current Lineup</h3>
+          <div class="preview-lineup"><div class="preview-lineup-head"><span>Variant</span><span>Severity</span><span>Confidence</span><span>Solution</span></div><div class="preview-lineup-row"><span>Improve product page clarity</span><span>High</span><span>94%</span><span>View solution</span></div><div class="preview-lineup-row"><span>Strengthen primary action</span><span>Medium</span><span>88%</span><span>View solution</span></div></div>
+        </div>
+      </div>
+      <figcaption class="preview-caption">Product interface preview based on the UX.Report dashboard screen. Metrics and content are shown as illustrative prototype data.</figcaption>
+    </figure>
+        </div>
+      </section>
+
 
       
 
@@ -1723,19 +1749,14 @@
 </script>
 
 
+
+
 <script>
 (() => {
-  const form = document.getElementById('audit-entry-form');
-  const input = document.getElementById('audit-url');
-  const feedback = document.getElementById('audit-entry-feedback');
-  if (!form || !input || !feedback) return;
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!input.checkValidity()) { input.reportValidity(); return; }
-    feedback.textContent = 'This case-study prototype demonstrates the audit entry point; report generation is not connected.';
-  });
+ const form=document.getElementById('audit-entry-form'),input=document.getElementById('audit-url'),feedback=document.getElementById('audit-entry-feedback');
+ if(!form||!input||!feedback)return;
+ form.addEventListener('submit',e=>{e.preventDefault();if(!input.checkValidity()){input.reportValidity();return;}feedback.textContent='This case-study prototype demonstrates the audit entry point; report generation is not connected.';});
 })();
 </script>
-
 </body>
 </html>
