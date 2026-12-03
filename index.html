@@ -1026,29 +1026,60 @@
 
 
 
-  .dashboard-product-section{width:100%;margin:104px auto 0;padding:72px 24px 88px;background:transparent;color:inherit}
-  .dashboard-product-inner{width:min(1120px,100%);margin:0 auto}
-  .dashboard-product-heading{max-width:760px;margin:0 auto 30px;text-align:center}
-  .dashboard-product-heading .concept-eyebrow{color:#a95173}
-  .dashboard-product-heading .concept-title{color:inherit}
-  .dashboard-product-heading .concept-lead{color:inherit;opacity:.76}
-  .dashboard-product-section .dashboard-audit-entry{width:min(620px,100%);margin:0 auto 30px}
-  .dashboard-product-section .dashboard-product-preview{display:block;width:min(920px,100%);margin:0 auto;background:#171719;border:1px solid #39393e;border-radius:12px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.2)}
-  .dashboard-product-section .dashboard-preview{min-height:0}
-  .dashboard-product-section .preview-main{padding:34px clamp(20px,4vw,48px) 25px}
-  .dashboard-product-section .preview-visuals{gap:24px;padding:26px 0 22px}
-  .dashboard-product-section .preview-store{min-height:180px}
-  .dashboard-product-section .preview-store-hero{min-height:115px}
-  .dashboard-product-section .preview-pie{width:min(155px,100%)}
-  .dashboard-product-section .preview-sidebar{padding:18px 12px 12px}
-  .dashboard-product-section .preview-brand{margin-bottom:35px}
-  .dashboard-product-section .preview-nav{gap:14px}
-  .dashboard-product-section .preview-lineup-row{min-height:28px}
-  .dashboard-product-section .preview-caption{padding:0 18px 14px}
-  @media(max-width:700px){
-    .dashboard-product-section{margin-top:76px;padding:48px 14px 60px}
-    .dashboard-product-section .dashboard-product-preview{width:100%;border-radius:8px}
-    .dashboard-product-section .preview-main{padding:22px 14px 18px}
+
+  .dashboard-product-section{width:100%;margin:104px auto 0;padding:48px 20px 70px;background:#050505;color:#fff;overflow:hidden}
+  .dashboard-product-inner{width:min(1460px,100%);margin:0 auto}
+  .dashboard-social-proof{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 34px;color:#b9b9c1;text-align:left}
+  .dashboard-proof-avatars{display:flex;align-items:center;padding-left:4px}
+  .proof-avatar{display:block;width:35px;height:35px;margin-left:-5px;border:2px solid #111;border-radius:50%;background:#c9b2a1}
+  .proof-avatar-one{background:radial-gradient(circle at 50% 34%,#e5c4aa 0 20%,transparent 21%),radial-gradient(ellipse at 50% 90%,#343c43 0 39%,transparent 40%),#b8a08e}
+  .proof-avatar-two{background:radial-gradient(circle at 50% 34%,#d4a17d 0 20%,transparent 21%),radial-gradient(ellipse at 50% 90%,#3f2e2a 0 39%,transparent 40%),#d3b39a}
+  .proof-avatar-three{background:radial-gradient(circle at 50% 34%,#c18e68 0 20%,transparent 21%),radial-gradient(ellipse at 50% 90%,#242c35 0 39%,transparent 40%),#b5a16d}
+  .proof-avatar-four{background:radial-gradient(circle at 50% 34%,#e0c3a8 0 20%,transparent 21%),radial-gradient(ellipse at 50% 90%,#383a3d 0 39%,transparent 40%),#d0c8b7}
+  .dashboard-social-proof p{margin:0;font-size:12px;line-height:1.35;letter-spacing:-.1px}
+  .dashboard-social-proof strong{font-weight:600;color:#c5c5cc}
+  .dashboard-product-section .dashboard-product-preview{display:block;width:min(1300px,96%);margin:0 auto;background:#171719;border:1px solid #242428;border-radius:9px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.42)}
+  .dashboard-product-section .browser-bar{display:none}
+  .dashboard-product-section .dashboard-preview{grid-template-columns:176px minmax(0,1fr);min-height:690px}
+  .dashboard-product-section .preview-sidebar{padding:22px 15px 14px}
+  .dashboard-product-section .preview-brand{margin-bottom:55px}
+  .dashboard-product-section .preview-nav{gap:19px}
+  .dashboard-product-section .preview-main{padding:68px clamp(28px,5.5vw,82px) 36px}
+  .dashboard-product-section .preview-main-head h2{font-size:clamp(22px,2.2vw,29px)}
+  .dashboard-product-section .preview-breadcrumb{margin:12px 0 40px}
+  .dashboard-product-section .preview-metrics{gap:24px;padding-bottom:30px}
+  .dashboard-product-section .preview-metric{grid-template-columns:46px minmax(0,1fr);gap:13px}
+  .dashboard-product-section .preview-metric-icon{width:46px;height:46px}
+  .dashboard-product-section .preview-visuals{gap:42px;padding:42px 0 36px}
+  .dashboard-product-section .preview-store{min-height:260px}
+  .dashboard-product-section .preview-store-hero{min-height:190px}
+  .dashboard-product-section .preview-pie{width:min(225px,100%)}
+  .dashboard-product-section .preview-lineup-title{margin-bottom:17px}
+  .dashboard-product-section .preview-lineup-head,.dashboard-product-section .preview-lineup-row{padding:14px 18px}
+  .dashboard-product-section .preview-caption{padding:0 18px 16px}
+  @media(max-width:850px){
+    .dashboard-product-section{padding:38px 12px 50px}
+    .dashboard-product-section .dashboard-preview{grid-template-columns:135px minmax(0,1fr);min-height:560px}
+    .dashboard-product-section .preview-main{padding:34px 22px 24px}
+    .dashboard-product-section .preview-visuals{gap:18px}
+    .dashboard-product-section .preview-store{min-height:190px}
+    .dashboard-product-section .preview-store-hero{min-height:130px}
+  }
+  @media(max-width:600px){
+    .dashboard-product-section{margin-top:76px;padding:34px 10px 42px}
+    .dashboard-social-proof{gap:8px;margin-bottom:22px}
+    .proof-avatar{width:27px;height:27px}
+    .dashboard-social-proof p{font-size:9px}
+    .dashboard-product-section .dashboard-product-preview{width:100%;border-radius:6px}
+    .dashboard-product-section .dashboard-preview{grid-template-columns:1fr;min-height:0}
+    .dashboard-product-section .preview-sidebar{display:none}
+    .dashboard-product-section .preview-main{padding:23px 14px 18px}
+    .dashboard-product-section .preview-breadcrumb{margin-bottom:20px}
+    .dashboard-product-section .preview-metrics{gap:12px 8px;padding-bottom:20px}
+    .dashboard-product-section .preview-visuals{padding:22px 0}
+    .dashboard-product-section .preview-store{min-height:155px}
+    .dashboard-product-section .preview-store-hero{min-height:105px}
+    .dashboard-product-section .preview-chart-wrap{display:none}
   }
 
 </style>
@@ -1559,20 +1590,12 @@
       </section>
       <section class="dashboard-product-section" aria-labelledby="dashboard-product-heading">
         <div class="dashboard-product-inner">
-          <div class="dashboard-product-heading">
-            <p class="concept-eyebrow">Product experience · Proposed landing page improvement</p>
-            <h2 class="concept-title" id="dashboard-product-heading">See how UX.Report turns website data into optimisation opportunities</h2>
-            <p class="concept-lead">A visual preview of the Page Performance dashboard helps visitors understand what the product does before starting their first audit.</p>
+          <div class="dashboard-social-proof" aria-label="UX.Report community">
+            <div class="dashboard-proof-avatars" aria-hidden="true">
+              <span class="proof-avatar proof-avatar-one"></span><span class="proof-avatar proof-avatar-two"></span><span class="proof-avatar proof-avatar-three"></span><span class="proof-avatar proof-avatar-four"></span>
+            </div>
+            <p><strong>2,200+ Designers, Marketers, Agencies, and</strong><br>Teams Optimize websites with UXReport</p>
           </div>
-          <form class="dashboard-audit-entry" id="audit-entry-form">
-      <div class="audit-entry-form">
-        <label class="sr-only" for="audit-url">Website URL</label>
-        <input id="audit-url" name="url" type="url" placeholder="Enter your website URL (e.g. https://example.com)" autocomplete="url" required>
-        <button type="submit">Run a Free Report <span aria-hidden="true">→</span></button>
-      </div>
-      <p class="audit-entry-note">Start with your website URL to explore how UX.Report analyses a page and identifies opportunities for improvement.</p>
-      <p class="audit-entry-feedback" id="audit-entry-feedback" aria-live="polite"></p>
-    </form>
     <figure class="dashboard-product-preview" aria-label="Illustrative UX.Report Page Performance dashboard preview">
       <div class="browser-bar" aria-hidden="true"><span class="browser-dot red"></span><span class="browser-dot yellow"></span><span class="browser-dot green"></span></div>
       <div class="dashboard-preview">
@@ -1767,12 +1790,6 @@
 
 
 
-<script>
-(() => {
- const form=document.getElementById('audit-entry-form'),input=document.getElementById('audit-url'),feedback=document.getElementById('audit-entry-feedback');
- if(!form||!input||!feedback)return;
- form.addEventListener('submit',e=>{e.preventDefault();if(!input.checkValidity()){input.reportValidity();return;}feedback.textContent='This case-study prototype demonstrates the audit entry point; report generation is not connected.';});
-})();
-</script>
+
 </body>
 </html>
