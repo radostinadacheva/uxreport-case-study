@@ -1974,6 +1974,28 @@
 
 <style>
 /* UX.Report dashboard prototype screen */
+
+/* Page Optimisations screen inside the dashboard preview */
+.uxdash-view-overview{display:flex;flex-direction:column;gap:13px;min-height:100%}
+.uxdash-page-view{min-height:100%;padding:72px 5.2% 20px;background:#19191c;color:#eee}
+.uxdash-page-view[hidden]{display:none!important}
+.uxdash-page-heading h2{font-size:25px;font-weight:400;letter-spacing:-.6px;margin:0 0 10px}
+.uxdash-page-heading p{font-size:9px;color:#929299;margin:0}
+.uxdash-page-tools{display:flex;align-items:center;gap:12px;margin:40px 0 21px}
+.uxdash-search{height:30px;width:240px;border:1px solid #3b3b40;border-radius:6px;display:flex;align-items:center;gap:9px;padding:0 10px;color:#a6a6ad}
+.uxdash-search span{font-size:19px}.uxdash-search input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:#eee;font-size:9px}.uxdash-search input::placeholder{color:#9999a0}.uxdash-search kbd{font-size:8px;color:#aaa;background:#29292d;border-radius:3px;padding:3px 5px}
+.uxdash-advanced{border:0;background:transparent;color:#a6a6ad;font-size:9px;white-space:nowrap}
+.uxdash-add-page{margin-left:auto;border:0;border-radius:20px;background:#eee;color:#171719;padding:8px 13px;font-size:9px;font-weight:600;white-space:nowrap}.uxdash-add-page b{font-size:13px;margin-right:6px}
+.uxdash-table-wrap{width:100%;overflow-x:auto;border:1px solid #36363b;border-radius:5px}.uxdash-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8px;color:#aaa}
+.uxdash-table th{text-align:left;font-weight:400;color:#9b9ba2;border-bottom:1px solid #3a3a3e;padding:11px 9px;white-space:nowrap}
+.uxdash-table td{height:69px;border-bottom:1px solid #35353a;padding:7px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.uxdash-table tr:last-child td{border-bottom:0}
+.uxdash-table th:nth-child(1){width:14%}.uxdash-table th:nth-child(2){width:12%}.uxdash-table th:nth-child(3){width:26%}.uxdash-table th:nth-child(4){width:8%}.uxdash-table th:nth-child(5){width:10%}.uxdash-table th:nth-child(6){width:11%}.uxdash-table th:nth-child(7){width:11%}.uxdash-table th:nth-child(8){width:8%}
+.uxdash-thumb{display:block;width:72px;height:40px;border-radius:5px;overflow:hidden;position:relative;background:linear-gradient(180deg,#eee 0 17%,#252528 18% 100%)}.uxdash-thumb:before{content:"";position:absolute;left:5px;right:5px;top:11px;height:25px;background:linear-gradient(110deg,#5d5c58,#c3b9a9 40%,#343437 72%,#aaa092);border-radius:2px}.uxdash-thumb i{position:absolute;z-index:1;top:14px;left:8px;width:16px;height:20px;background:linear-gradient(140deg,#d2c7b5,#555);border-radius:3px}.uxdash-thumb i:nth-child(2){left:29px;background:linear-gradient(140deg,#bbb,#353538)}.uxdash-thumb.alt:before{background:linear-gradient(90deg,#d5d0c8,#9d9388 48%,#eee 49%)}.uxdash-thumb.dark:before{background:linear-gradient(90deg,#777 0 30%,#222 31% 70%,#aaa 71%)}.uxdash-thumb.landing:before{background:linear-gradient(90deg,#aaa 0 30%,#ddd 31% 70%,#777 71%)}
+.uxdash-table em{font-style:normal;font-size:8px;padding:4px 7px;border-radius:20px}.uxdash-table em.good{background:#26351f;color:#a4d47b}.uxdash-table em.warm{background:#5b432b;color:#ffd19b}.uxdash-table em.muted{background:#29292d;color:#85858b}.uxdash-table em.active{background:#26301d;color:#a7d66e}.uxdash-table em.inactive,.uxdash-table em.complete{background:#29292d;color:#85858b}
+.uxdash-view-btn{border:0;border-radius:20px;background:#37373c;color:#ddd;padding:7px 14px;font-size:8px}
+.uxdash-nav button.active{position:relative}.uxdash-nav button.active:before{content:"";position:absolute;left:-11px;top:5px;bottom:5px;width:2px;background:#eee}
+@media(max-width:850px){.uxdash-page-view{padding:42px 18px 20px}.uxdash-page-tools{margin:26px 0 16px}.uxdash-table{min-width:720px}}
+
 #ux-dashboard{display:none;min-height:750px;height:100%;background:#09090b;color:#f2f2f3;font-family:inherit;overflow:hidden}
 #ux-dashboard.is-visible{display:flex}
 .uxdash-sidebar{width:180px;flex:0 0 180px;background:#09090b;border-right:1px solid #202024;display:flex;flex-direction:column;padding:17px 11px 0}
@@ -2019,8 +2041,8 @@
   <aside class="uxdash-sidebar">
     <div class="uxdash-brand"><span class="uxdash-brand-mark">⌘</span> UXReport</div>
     <nav class="uxdash-nav" aria-label="Dashboard navigation">
-      <button class="active" type="button">Overview</button>
-      <button type="button">Page Optimisations</button>
+      <button class="active" id="uxdash-nav-overview" type="button">Overview</button>
+      <button id="uxdash-nav-pages" type="button">Page Optimisations</button>
       <button type="button">Tests</button>
       <button type="button">Personalize</button>
     </nav>
@@ -2032,6 +2054,7 @@
     <div class="uxdash-user"><span class="uxdash-avatar">J</span><span>John<small>john@example.com</small></span></div>
   </aside>
   <div class="uxdash-main">
+    <div class="uxdash-view-overview">
     <section class="uxdash-top">
       <button class="uxdash-close" type="button" aria-label="Close dashboard">×</button>
       <div class="uxdash-site-title">Gymshark.com <span>⚙</span></div>
@@ -2057,6 +2080,27 @@
         <div class="uxdash-chart-column" style="--bar:76px"><i class="dot"></i><i class="value"></i><span class="day">T</span></div>
         <div class="uxdash-chart-column" style="--bar:112px"><i class="dot"></i><i class="value"></i><span class="day">W</span></div>
       </div>
+
+    </div>
+    <section class="uxdash-page-view" id="uxdash-page-optimisations" hidden>
+      <header class="uxdash-page-heading"><h2>Page Optimisations</h2><p>A list of all your optimizations. You can search for and dive into their specific properties.</p></header>
+      <div class="uxdash-page-tools">
+        <label class="uxdash-search"><span>⌕</span><input type="search" placeholder="Search page or optimisation ID" aria-label="Search page or optimisation ID"><kbd>⌘ K</kbd></label>
+        <button class="uxdash-advanced" type="button">♙　Advanced Search</button>
+        <button class="uxdash-add-page" type="button"><b>＋</b> Add new page to optimize</button>
+      </div>
+      <div class="uxdash-table-wrap"><table class="uxdash-table">
+        <thead><tr><th>Page</th><th>Type</th><th>URL</th><th>Variants</th><th>Conversions</th><th>Engagements</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><span class="uxdash-thumb home"><i></i><i></i></span></td><td>Homepage</td><td>https://www.gymshark.com/products/gymshark-...</td><td>8</td><td><em class="warm">+2.03%</em></td><td>82.66%</td><td><em class="active">● Active</em></td><td><button class="uxdash-view-btn">View</button></td></tr>
+          <tr><td><span class="uxdash-thumb"><i></i><i></i></span></td><td>Product Page</td><td>https://www.gymshark.com/products/gymshark-...</td><td>8</td><td><em class="good">+28.06%</em></td><td>82.66%</td><td><em class="active">● Active</em></td><td><button class="uxdash-view-btn">View</button></td></tr>
+          <tr><td><span class="uxdash-thumb alt"><i></i><i></i></span></td><td>Product Page</td><td>https://www.gymshark.com/products/gymshark-...</td><td>8</td><td><em class="good">+28.06%</em></td><td>82.66%</td><td><em class="active">● Active</em></td><td><button class="uxdash-view-btn">View</button></td></tr>
+          <tr><td><span class="uxdash-thumb dark"><i></i><i></i></span></td><td>Product Page</td><td>https://www.gymshark.com/products/gymshark-...</td><td>8</td><td><em class="muted">+1.03%</em></td><td>82.66%</td><td><em class="inactive">Inactive</em></td><td><button class="uxdash-view-btn">View</button></td></tr>
+          <tr><td><span class="uxdash-thumb alt"><i></i><i></i></span></td><td>Product Page</td><td>https://www.gymshark.com/products/gymshark-...</td><td>8</td><td><em class="muted">+230.03%</em></td><td>82.66%</td><td><em class="inactive">Inactive</em></td><td><button class="uxdash-view-btn">View</button></td></tr>
+          <tr><td><span class="uxdash-thumb dark"><i></i><i></i></span></td><td>Product Page</td><td>https://www.gymshark.com/products/gymshark-...</td><td>8</td><td><em class="muted">+23.03%</em></td><td>82.66%</td><td><em class="inactive">Inactive</em></td><td><button class="uxdash-view-btn">View</button></td></tr>
+          <tr><td><span class="uxdash-thumb home landing"><i></i><i></i></span></td><td>Landing Page</td><td>https://www.gymshark.com/products/gymshark-...</td><td>8</td><td><em class="warm">+2.03%</em></td><td>82.66%</td><td><em class="complete">Complete</em></td><td><button class="uxdash-view-btn">View</button></td></tr>
+        </tbody>
+      </table></div>
     </section>
   </div>
 </section>
@@ -2106,6 +2150,25 @@
  const overlay=document.getElementById('ux-onboarding');
  const dashboard=document.getElementById('ux-dashboard');
  const dashboardClose=dashboard?.querySelector('.uxdash-close');
+ const overviewNav=dashboard?.querySelector('#uxdash-nav-overview');
+ const pagesNav=dashboard?.querySelector('#uxdash-nav-pages');
+ const overviewView=dashboard?.querySelector('.uxdash-view-overview');
+ const pagesView=dashboard?.querySelector('#uxdash-page-optimisations');
+ const setDashboardView=(view)=>{
+   const showPages=view==='pages';
+   overviewView?.toggleAttribute('hidden',showPages);
+   pagesView?.toggleAttribute('hidden',!showPages);
+   overviewNav?.classList.toggle('active',!showPages);
+   pagesNav?.classList.toggle('active',showPages);
+   if(viewport) viewport.scrollTo({top:0});
+ };
+ overviewNav?.addEventListener('click',()=>setDashboardView('overview'));
+ pagesNav?.addEventListener('click',()=>setDashboardView('pages'));
+ const pageSearch=dashboard?.querySelector('.uxdash-search input');
+ pageSearch?.addEventListener('input',()=>{
+   const q=pageSearch.value.toLowerCase();
+   dashboard.querySelectorAll('.uxdash-table tbody tr').forEach(row=>{row.hidden=!row.textContent.toLowerCase().includes(q);});
+ });
  const viewport=root.querySelector('.uxref-viewport');
  if(dashboard && viewport && dashboard.parentElement!==viewport) viewport.appendChild(dashboard);
  if(overlay && viewport && overlay.parentElement!==viewport) viewport.appendChild(overlay);
