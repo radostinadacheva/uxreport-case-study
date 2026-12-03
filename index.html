@@ -758,15 +758,15 @@
   /* UX.Report usability findings showcase */
   .findings-showcase {
     position: relative; overflow: hidden; padding: 76px max(5vw, 24px) 96px;
-    color: #f7f4f6; background: radial-gradient(ellipse at 82% 18%, rgba(166,76,121,.18), transparent 34%),
-      radial-gradient(ellipse at 12% 90%, rgba(94,71,132,.18), transparent 35%), #171519;
+    color: #eee9ed; background: radial-gradient(ellipse at 82% 18%, rgba(135,104,121,.075), transparent 38%),
+      radial-gradient(ellipse at 12% 90%, rgba(99,91,112,.065), transparent 40%), #1b1a1c;
     isolation: isolate;
   }
   .findings-showcase::before, .findings-showcase::after {
-    content:""; position:absolute; z-index:-1; width:440px; height:440px; border:1px solid rgba(220,133,173,.14);
+    content:""; position:absolute; z-index:-1; width:440px; height:440px; border:1px solid rgba(220,205,214,.07);
     border-radius:50%; pointer-events:none;
   }
-  .findings-showcase::before { top:-300px; right:-120px; box-shadow:0 0 0 45px rgba(220,133,173,.025),0 0 0 90px rgba(220,133,173,.02); }
+  .findings-showcase::before { top:-300px; right:-120px; box-shadow:0 0 0 45px rgba(220,205,214,.012),0 0 0 90px rgba(220,205,214,.008); }
   .findings-showcase::after { bottom:-350px; left:-210px; }
   .findings-inner { width:min(1220px,100%); margin:0 auto; }
   .findings-head {
@@ -775,12 +775,12 @@
     border:0;
   }
   .findings-head > div { display:flex; flex-direction:column; gap:7px; }
-  .findings-kicker { color:#d98aac; font-size:10px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; margin:0; }
+  .findings-kicker { color:#c3aab6; font-size:10px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; margin:0; }
   .findings-title { max-width:650px; margin:0; color:#fff; font-size:clamp(16px,1.5vw,19px); line-height:1.2; letter-spacing:-.02em; font-weight:650; }
   .findings-intro { max-width:390px; margin:0; color:#aaa2ac; font-size:13px; line-height:1.5; }
   .findings-stage { position:relative; min-height:390px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:center; gap:16px; padding:8px 4px 24px; perspective:1200px; }
-  .finding-preview-card { --tilt:0deg; position:relative; min-height:325px; padding:22px 20px 20px; overflow:hidden; border:1px solid rgba(255,255,255,.15); border-radius:18px;
-    background:linear-gradient(155deg,rgba(49,43,52,.96),rgba(27,25,30,.97)); box-shadow:0 18px 48px rgba(0,0,0,.24);
+  .finding-preview-card { --tilt:0deg; position:relative; min-height:325px; padding:22px 20px 20px; overflow:hidden; border:1px solid rgba(255,255,255,.09); border-radius:18px;
+    background:linear-gradient(155deg,rgba(43,41,44,.98),rgba(32,31,34,.98)); box-shadow:0 14px 36px rgba(0,0,0,.18);
     transform:rotate(var(--tilt)) translateY(0); transition:transform .55s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s; }
   a.finding-preview-card { display:block; color:inherit; text-decoration:none; cursor:pointer; }
   a.finding-preview-card:focus-visible { outline:2px solid #e9a1c0; outline-offset:6px; }
@@ -791,21 +791,21 @@
   .finding-preview-card:nth-child(2){--tilt:2deg;transform:rotate(2deg) translateY(-12px)}
   .finding-preview-card:nth-child(3){--tilt:-2deg;transform:rotate(-2deg) translateY(8px)}
   .finding-preview-card:nth-child(4){--tilt:4deg;transform:rotate(4deg) translateY(-14px)}
-  .finding-preview-card:hover,.finding-preview-card:focus-within { z-index:3; transform:translateY(-22px) rotate(0) scale(1.035); border-color:rgba(222,133,174,.72); box-shadow:0 28px 65px rgba(0,0,0,.4),0 0 34px rgba(210,104,155,.12); }
-  .finding-preview-card::after { content:""; position:absolute; width:190px;height:190px;right:-110px;top:-115px;border-radius:50%;background:var(--glow);filter:blur(8px);opacity:.28;pointer-events:none; }
+  .finding-preview-card:hover,.finding-preview-card:focus-within { z-index:3; transform:translateY(-22px) rotate(0) scale(1.035); border-color:rgba(196,174,185,.38); box-shadow:0 22px 48px rgba(0,0,0,.28),0 0 24px rgba(180,157,169,.055); }
+  .finding-preview-card::after { content:""; position:absolute; width:190px;height:190px;right:-110px;top:-115px;border-radius:50%;background:var(--glow);filter:blur(12px);opacity:.12;pointer-events:none; }
   .finding-label { display:inline-flex; align-items:center; gap:7px; padding:6px 10px; border-radius:30px; color:var(--label); background:var(--label-bg); font-size:10px; font-weight:700; letter-spacing:.03em; }
   .finding-index { float:right; color:#8d858e; font-size:11px; font-variant-numeric:tabular-nums; }
   .finding-preview-card h3 { position:relative; z-index:1; margin:23px 0 12px; color:#fff; font-size:clamp(18px,1.8vw,22px); line-height:1.15; letter-spacing:-.035em; }
   .finding-preview-card p { position:relative; z-index:1; margin:0; color:#bcb5bf; font-size:12px; line-height:1.55; }
-  .finding-mini-ui { position:relative; height:86px; margin-top:22px; padding:12px; border:1px solid rgba(255,255,255,.1); border-radius:10px; background:rgba(10,9,13,.44); overflow:hidden; }
+  .finding-mini-ui { position:relative; height:86px; margin-top:22px; padding:12px; border:1px solid rgba(255,255,255,.1); border-radius:10px; background:rgba(15,14,16,.34); overflow:hidden; }
   .mini-line { display:block;height:6px;margin:0 0 8px;border-radius:6px;background:rgba(255,255,255,.18); }
   .mini-line.wide{width:82%}.mini-line.mid{width:60%}.mini-line.short{width:38%}
-  .mini-pill { display:inline-block;width:58px;height:20px;margin:5px 6px 0 0;border-radius:5px;background:rgba(216,138,172,.48); }
+  .mini-pill { display:inline-block;width:58px;height:20px;margin:5px 6px 0 0;border-radius:5px;background:rgba(174,151,164,.28); }
   .mini-check { display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border:1px solid #8fc18a;border-radius:50%;color:#9ed29a;font-size:15px;margin-right:8px; }
   .findings-footer { display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:28px;padding-top:27px;border-top:1px solid rgba(255,255,255,.12); }
   .findings-footnote { color:#a9a1aa;font-size:13px;line-height:1.5; }
-  .findings-cta { display:inline-flex;align-items:center;gap:16px;padding:15px 23px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:#21151d;background:linear-gradient(110deg,#e9a1c0,#c76f9a);font-size:14px;font-weight:750;text-decoration:none;box-shadow:0 8px 26px rgba(198,103,148,.22);transition:transform .25s,box-shadow .25s;white-space:nowrap; }
-  .findings-cta:hover { transform:translateY(-3px);box-shadow:0 14px 36px rgba(198,103,148,.35); }
+  .findings-cta { display:inline-flex;align-items:center;gap:16px;padding:15px 23px;border:1px solid rgba(222,211,218,.22);border-radius:999px;color:#f2edf0;background:linear-gradient(110deg,#82727c,#71636c);font-size:14px;font-weight:750;text-decoration:none;box-shadow:0 7px 20px rgba(0,0,0,.16);transition:transform .25s,box-shadow .25s;white-space:nowrap; }
+  .findings-cta:hover { transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.24); }
   .findings-cta span { font-size:20px;transition:transform .25s; }.findings-cta:hover span{transform:translateX(4px)}
   @media(max-width:900px){.findings-stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.finding-preview-card:nth-child(n){transform:none}.finding-preview-card{min-height:290px}.findings-head{align-items:flex-start;flex-direction:column;gap:10px}.findings-intro{max-width:560px}}
   @media(max-width:640px){.usability-intro-section{margin-bottom:22px;padding-bottom:20px}.usability-intro-heading{margin-bottom:14px;font-size:34px;letter-spacing:-.8px}.usability-intro-copy p,.usability-intro-copy li{font-size:13px}.usability-intro-copy ul{grid-template-columns:1fr;row-gap:2px}}
@@ -1582,28 +1582,28 @@
             <p class="findings-intro">Select a finding to jump directly to its corresponding slide in the full presentation.</p>
           </div>
           <div class="findings-stage" aria-label="Selected usability findings">
-            <a class="finding-preview-card" href="usability-review.html#finding-01" aria-label="Open the Page-specific objective setting finding in the presentation" style="--label:#a7d29d;--label-bg:rgba(102,158,92,.16);--glow:#5b9b60">
+            <a class="finding-preview-card" href="usability-review.html#finding-01" aria-label="Open the Page-specific objective setting finding in the presentation" style="--label:#b5c5ae;--label-bg:rgba(132,151,125,.12);--glow:#788b73">
               <span class="finding-label">✦ Good practice</span><span class="finding-index">01 / 15</span>
               <h3>Page-specific objective setting</h3>
               <p>Users can define optimisation objectives for a specific page, keeping the process focused on that page’s purpose.</p>
               <div class="finding-mini-ui" aria-hidden="true"><span class="mini-line wide"></span><span class="mini-line mid"></span><span class="mini-pill"></span><span class="mini-pill"></span></div>
               <span class="finding-open">View this finding <span aria-hidden="true">↗</span></span>
             </a>
-            <a class="finding-preview-card" href="usability-review.html#finding-02" aria-label="Open the Primary call-to-action finding in the presentation" style="--label:#e3bd78;--label-bg:rgba(190,145,73,.16);--glow:#c28e49">
+            <a class="finding-preview-card" href="usability-review.html#finding-02" aria-label="Open the Primary call-to-action finding in the presentation" style="--label:#c8b99e;--label-bg:rgba(160,139,106,.12);--glow:#93836a">
               <span class="finding-label">◈ Room to improve</span><span class="finding-index">02 / 15</span>
               <h3>Primary call-to-action lacks emphasis</h3>
               <p>The main “Run a Free Report” action could have a clearer visual priority on the homepage.</p>
               <div class="finding-mini-ui" aria-hidden="true"><span class="mini-line wide"></span><span class="mini-line mid"></span><span class="mini-pill"></span></div>
               <span class="finding-open">View this finding <span aria-hidden="true">↗</span></span>
             </a>
-            <a class="finding-preview-card" href="usability-review.html#finding-03" aria-label="Open the Irrelevant optimisation recommendations finding in the presentation" style="--label:#e995b1;--label-bg:rgba(201,91,133,.18);--glow:#c85e8c">
+            <a class="finding-preview-card" href="usability-review.html#finding-03" aria-label="Open the Irrelevant optimisation recommendations finding in the presentation" style="--label:#c6aab6;--label-bg:rgba(157,119,137,.13);--glow:#907482">
               <span class="finding-label">! Bad</span><span class="finding-index">03 / 15</span>
               <h3>Irrelevant optimisation recommendations</h3>
               <p>Some Current Lineup recommendations do not appear relevant to the Gymshark website being analysed.</p>
               <div class="finding-mini-ui" aria-hidden="true"><span class="mini-line wide"></span><span class="mini-line short"></span><span class="mini-line mid"></span></div>
               <span class="finding-open">View this finding <span aria-hidden="true">↗</span></span>
             </a>
-            <a class="finding-preview-card" href="usability-review.html#finding-04" aria-label="Open the Actionable optimisation recommendations finding in the presentation" style="--label:#a7d29d;--label-bg:rgba(102,158,92,.16);--glow:#5b9b60">
+            <a class="finding-preview-card" href="usability-review.html#finding-04" aria-label="Open the Actionable optimisation recommendations finding in the presentation" style="--label:#b5c5ae;--label-bg:rgba(132,151,125,.12);--glow:#788b73">
               <span class="finding-label">✦ Good practice</span><span class="finding-index">04 / 15</span>
               <h3>Actionable optimisation recommendations</h3>
               <p>Each recommendation is accompanied by a proposed solution, helping users understand a possible next step.</p>
