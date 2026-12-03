@@ -103,4 +103,15 @@ for (const name of ["index.html", "usability-review.html"]) {
   fs.copyFileSync(path.join(root, name), path.join(output, name));
 }
 fs.writeFileSync(path.join(output, "video.mp4"), fastStartVideo);
-console.log(`Built UX.Report static site using ${usingUploadedVideo ? "uploaded uxreport-demo-under25mb.mp4" : parts.length + " legacy video fragments"} (${fastStartVideo.length} bytes, fast-start MP4).`);
+
+// Keep the original hero clip separate from the newly uploaded product walkthrough.
+if (parts.length === 0) throw new Error("Original hero video fragments are missing.");
+const heroVideo = Buffer.from(
+  parts.map((name) => fs.readFileSync(path.join(partsDir, name), "utf8").trim()).join(""),
+  "base64"
+);
+if (heroVideo.length < 12 || heroVideo.toString("ascii", 4, 8) !== "ftyp") {
+  throw new Error("The original hero video is not a valid MP4 file.");
+}
+fs.writeFileSync(path.join(output, "hero-video.mp4"), heroVideo);
+console.log(`Built UX.Report static site with separate hero video (${heroVideo.length} bytes) and walkthrough video (${fastStartVideo.length} bytes).`);
