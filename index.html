@@ -2107,6 +2107,7 @@
  const dashboard=document.getElementById('ux-dashboard');
  const dashboardClose=dashboard?.querySelector('.uxdash-close');
  const viewport=root.querySelector('.uxref-viewport');
+ if(dashboard && viewport && dashboard.parentElement!==viewport) viewport.appendChild(dashboard);
  if(overlay && viewport && overlay.parentElement!==viewport) viewport.appendChild(overlay);
  const close=overlay?.querySelector('.ux-onboarding-back');
  const previous=overlay?.querySelector('.ux-onboarding-prev');
