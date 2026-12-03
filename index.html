@@ -1177,6 +1177,16 @@
 @media(max-width:390px){.uxref-nav{gap:7px}.uxref-nav a{font-size:7px}.uxref-header{gap:6px}.uxref-account{gap:6px}}
 @media(prefers-reduced-motion:reduce){.uxref-page *{transition:none!important}}
 </style>
+<style id="uxref-demo-styles">
+.uxref-demo{max-width:760px;margin:105px auto 65px;padding:0 20px;opacity:0;transform:translateY(42px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.uxref-demo.is-visible{opacity:1;transform:translateY(0)}
+.uxref-demo-heading{margin-bottom:20px;text-align:center}
+.uxref-demo-heading>span{font-size:9px;letter-spacing:1.8px;color:#b9b9bd}
+.uxref-demo-heading h2{margin:10px 0 0;font-size:clamp(22px,3vw,30px);font-weight:450;letter-spacing:-.8px;color:#f5f5f5}
+.uxref-video-wrap{overflow:hidden;border:1px solid #303034;border-radius:10px;background:#111;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.uxref-video{display:block;width:100%;height:auto;max-height:430px;background:#111}
+@media(prefers-reduced-motion:reduce){.uxref-demo{opacity:1;transform:none;transition:none}}
+</style>
 </head>
 <body>
   <main class="hero">
@@ -1714,6 +1724,15 @@
             <p><strong>2,200+ Designers, Marketers, Agencies, and</strong><br>Teams Optimize websites with UXReport</p>
           </div>
           <p class="uxref-feedback" aria-live="polite"></p>
+          <section class="uxref-demo" aria-label="UX.Report product walkthrough">
+            <div class="uxref-demo-heading"><span>SEE HOW IT WORKS</span><h2>Explore UX.Report in action</h2></div>
+            <div class="uxref-video-wrap">
+              <video class="uxref-video" controls playsinline preload="metadata" poster="">
+                <source src="/uxreport-demo.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+            </div>
+          </section>
         </main>
       </div>
     </div>
@@ -1890,6 +1909,15 @@
  const form=root.querySelector('.uxref-form');
  const input=root.querySelector('#uxref-url');
  const feedback=root.querySelector('.uxref-feedback');
+ const demo=root.querySelector('.uxref-demo');
+ if(demo && 'IntersectionObserver' in window){
+   const observer=new IntersectionObserver(entries=>{
+     entries.forEach(entry=>{
+       if(entry.isIntersecting){demo.classList.add('is-visible');observer.unobserve(demo);}
+     });
+   },{threshold:0.16});
+   observer.observe(demo);
+ } else { demo?.classList.add('is-visible'); }
  form?.addEventListener('submit',event=>{
    event.preventDefault();
    if(!input.checkValidity()){input.reportValidity();return;}
