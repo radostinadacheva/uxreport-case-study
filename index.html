@@ -1927,7 +1927,7 @@
 
 <style>
 /* UX.Report improved onboarding prototype — step 2 */
-.ux-onboarding-overlay{position:fixed;inset:0;z-index:99999;display:none;background:#111;color:#f5f5f5;font-family:inherit;overflow:auto}
+.uxref-viewport{position:relative}.ux-onboarding-overlay{position:absolute;inset:0;z-index:50;display:none;width:100%;height:100%;background:#111;color:#f5f5f5;font-family:inherit;overflow:auto}
 .ux-onboarding-overlay.is-open{display:flex;flex-direction:column}
 .ux-onboarding-topbar{height:57px;flex:0 0 57px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #252525;background:#111}
 .ux-onboarding-back{position:absolute;left:25px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#eee;font-size:25px;cursor:pointer}
@@ -1937,7 +1937,7 @@
 .ux-onboarding-step.done b{background:#26301d;color:#d5ef7c;font-size:14px}
 .ux-onboarding-step.active b{background:#303034;color:#fff}
 .ux-onboarding-step-line{width:38px;height:1px;background:#303034}
-.ux-onboarding-content{flex:1;min-height:calc(100vh - 57px);display:grid;grid-template-columns:1fr 1fr}
+.ux-onboarding-content{flex:1;min-height:calc(100% - 57px);display:grid;grid-template-columns:1fr 1fr}
 .ux-onboarding-left{display:flex;align-items:center;justify-content:center;padding:56px 8vw;background:#121212}
 .ux-onboarding-form-content{width:min(100%,362px);text-align:left}
 .ux-onboarding-progress{display:flex;align-items:center;gap:8px;margin-bottom:29px;color:#c5c5c9;font-size:11px}
@@ -2013,14 +2013,16 @@
  const form=root.querySelector('.uxref-form');
  const input=root.querySelector('#uxref-url');
  const overlay=document.getElementById('ux-onboarding');
+ const viewport=root.querySelector('.uxref-viewport');
+ if(overlay && viewport && overlay.parentElement!==viewport) viewport.appendChild(overlay);
  const close=overlay?.querySelector('.ux-onboarding-back');
  const previous=overlay?.querySelector('.ux-onboarding-prev');
  const next=overlay?.querySelector('.ux-onboarding-next');
  const toast=overlay?.querySelector('.ux-onboarding-toast');
  input?.addEventListener('focus',()=>{if(!input.value.trim()) input.value='https://gymshark.com';});
  input?.addEventListener('click',()=>{if(!input.value.trim()) input.value='https://gymshark.com';});
- const open=()=>{overlay?.classList.add('is-open');overlay?.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';};
- const hide=()=>{overlay?.classList.remove('is-open');overlay?.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+ const open=()=>{if(input && !input.value.trim()) input.value='https://gymshark.com';viewport?.scrollTo({top:0,behavior:'smooth'});overlay?.classList.add('is-open');overlay?.setAttribute('aria-hidden','false');};
+ const hide=()=>{overlay?.classList.remove('is-open');overlay?.setAttribute('aria-hidden','true');};
  form?.addEventListener('submit',event=>{
    event.preventDefault();
    input.value='https://gymshark.com';
@@ -2032,5 +2034,21 @@
  document.addEventListener('keydown',event=>{if(event.key==='Escape' && overlay?.classList.contains('is-open'))hide();});
 })();
 </script>
+
+<script>
+(() => {
+ const demo=document.querySelector('.uxref-demo');
+ const video=document.querySelector('.uxref-video');
+ if(!demo || !video) return;
+ const reveal=()=>{demo.classList.add('is-visible');video.play().catch(()=>{});};
+ if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(entries=>{
+     entries.forEach(entry=>{if(entry.isIntersecting){reveal();observer.disconnect();}});
+   },{threshold:.12});
+   observer.observe(demo);
+ } else reveal();
+})();
+</script>
+
 </body>
 </html>
