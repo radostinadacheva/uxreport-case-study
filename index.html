@@ -1028,120 +1028,18 @@
 
 
 
-  /* Dashboard showcase — geometry matched to the supplied reference */
+  /* Product experience section — follows the case-study editorial heading style */
   .dashboard-product-section{
-    width:100%;margin:0 auto;padding:48px 0 0;background:#000;color:#fff;overflow:hidden
+    width:100%;margin:112px auto 0;padding:0 24px 24px;
+    color:#171717;background:#fff;overflow:hidden
   }
-  .dashboard-product-inner{width:100%;max-width:1600px;margin:0 auto}
-  .dashboard-social-proof{
-    display:flex;align-items:center;justify-content:center;gap:12px;
-    margin:0 auto 34px;color:#b8b8c0;text-align:left
+  .dashboard-product-inner{width:min(1220px,100%);margin:0 auto}
+  .dashboard-product-section .concept-eyebrow{margin-bottom:16px}
+  .dashboard-product-section .concept-title{max-width:900px}
+  .dashboard-product-section .concept-lead{max-width:780px}
+  @media(max-width:700px){
+    .dashboard-product-section{margin-top:76px;padding:0 18px 24px}
   }
-  .dashboard-proof-avatars{display:flex;align-items:center;padding-left:4px}
-  .proof-avatar{
-    display:block;width:35px;height:35px;flex:0 0 35px;margin-left:-5px;
-    border:2px solid #080808;border-radius:50%;background:#c9b2a1
-  }
-  .proof-avatar-one{background:radial-gradient(circle at 50% 34%,#e5c4aa 0 20%,transparent 21%),radial-gradient(ellipse at 50% 90%,#343c43 0 39%,transparent 40%),#b8a08e}
-  .proof-avatar-two{background:radial-gradient(circle at 50% 34%,#d4a17d 0 20%,transparent 21%),radial-gradient(ellipse at 50% 90%,#3f2e2a 0 39%,transparent 40%),#d3b39a}
-  .proof-avatar-three{background:radial-gradient(circle at 50% 34%,#c18e68 0 20%,transparent 21%),radial-gradient(ellipse at 50% 90%,#242c35 0 39%,transparent 40%),#b5a16d}
-  .proof-avatar-four{background:radial-gradient(circle at 50% 34%,#e0c3a8 0 20%,transparent 21%),radial-gradient(ellipse at 50% 90%,#383a3d 0 39%,transparent 40%),#d0c8b7}
-  .dashboard-social-proof p{margin:0;font-size:12px;line-height:1.3;letter-spacing:-.1px}
-  .dashboard-social-proof strong{font-weight:600;color:#c5c5cc}
-  .dashboard-product-section .dashboard-product-preview{
-    display:block;width:min(1300px,calc(100% - 48px));margin:0 auto;
-    background:#18181b;border:1px solid #242428;border-radius:8px 8px 0 0;
-    overflow:hidden;box-shadow:none
-  }
-  .dashboard-product-section .browser-bar{display:none}
-  .dashboard-product-section .dashboard-preview{
-    display:grid;grid-template-columns:177px minmax(0,1fr);min-height:725px;background:#18181b
-  }
-  .dashboard-product-section .preview-sidebar{
-    padding:15px 14px 12px;background:#09090b;border-right:1px solid #202024
-  }
-  .dashboard-product-section .preview-brand{margin:0 0 56px;font-size:10px}
-  .dashboard-product-section .preview-nav{gap:17px;font-size:10px}
-  .dashboard-product-section .preview-nav .active{margin-left:-14px;padding-left:12px}
-  .dashboard-product-section .preview-sidebar-bottom{gap:12px;font-size:10px}
-  .dashboard-product-section .preview-user{margin-top:19px;padding-top:13px;font-size:10px}
-  .dashboard-product-section .preview-user-avatar{width:28px;height:28px}
-  .dashboard-product-section .preview-main{min-width:0;padding:68px clamp(36px,5.1vw,82px) 28px}
-  .dashboard-product-section .preview-main-head h2{
-    margin:0;font-size:25px;line-height:1.2;font-weight:450;letter-spacing:-.45px
-  }
-  .dashboard-product-section .preview-toggle{font-size:9px}
-  .dashboard-product-section .preview-breadcrumb{margin:12px 0 40px;font-size:8px}
-  .dashboard-product-section .preview-metrics{
-    grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-bottom:29px
-  }
-  .dashboard-product-section .preview-metric{grid-template-columns:45px minmax(0,1fr);gap:13px}
-  .dashboard-product-section .preview-metric-icon{width:45px;height:45px;background:#252529;font-size:18px}
-  .dashboard-product-section .preview-metric-label{font-size:10px}
-  .dashboard-product-section .preview-metric strong{font-size:22px;line-height:1.1}
-  .dashboard-product-section .preview-metric em{font-size:8px}
-  .dashboard-product-section .preview-visuals{
-    grid-template-columns:minmax(0,1fr) 230px;align-items:center;gap:clamp(50px,10vw,160px);
-    padding:40px 0 34px
-  }
-  .dashboard-product-section .preview-store{min-height:264px;border-radius:6px}
-  .dashboard-product-section .preview-store-top{height:25px;padding:8px 12px;font-size:6px}
-  .dashboard-product-section .preview-store-nav{height:20px;padding:6px 12px;font-size:6px}
-  .dashboard-product-section .preview-store-hero{min-height:190px;padding:16px}
-  .dashboard-product-section .preview-store-copy{max-width:175px}
-  .dashboard-product-section .preview-store-copy b{font-size:16px;line-height:1.05}
-  .dashboard-product-section .preview-store-copy span{margin-top:9px;padding:5px 12px;font-size:6px}
-  .dashboard-product-section .preview-mobile{right:1%;width:29%;min-height:145px;padding:7px;border-width:2px}
-  .dashboard-product-section .preview-mobile b{font-size:7px}
-  .dashboard-product-section .preview-mobile div{height:70px}
-  .dashboard-product-section .preview-mobile small{font-size:6px}
-  .dashboard-product-section .preview-chart-wrap{gap:16px}
-  .dashboard-product-section .preview-pie{
-    width:220px;background:conic-gradient(#4b4b54 0 65%,#34343b 65% 80%,#29292f 80% 100%)
-  }
-  .dashboard-product-section .preview-pie::after{left:48%;top:55%;font-size:8px}
-  .dashboard-product-section .preview-chart-legend{gap:6px}
-  .dashboard-product-section .preview-chart-legend span{padding:5px 8px;font-size:7px}
-  .dashboard-product-section .preview-lineup-title{margin:0 0 16px;font-size:14px}
-  .dashboard-product-section .preview-lineup{border-color:#2b2b30;border-radius:6px}
-  .dashboard-product-section .preview-lineup-head,.dashboard-product-section .preview-lineup-row{
-    grid-template-columns:1.4fr .45fr .45fr 1fr;gap:8px;padding:12px 18px
-  }
-  .dashboard-product-section .preview-lineup-head{background:#242428;font-size:8px}
-  .dashboard-product-section .preview-lineup-row{min-height:34px;font-size:8px}
-  .dashboard-product-section .preview-caption{display:none}
-  @media(max-width:900px){
-    .dashboard-product-section .dashboard-preview{grid-template-columns:145px minmax(0,1fr);min-height:620px}
-    .dashboard-product-section .preview-main{padding:42px 28px 24px}
-    .dashboard-product-section .preview-visuals{grid-template-columns:minmax(0,1fr) 180px;gap:28px}
-    .dashboard-product-section .preview-pie{width:175px}
-    .dashboard-product-section .preview-store{min-height:210px}
-    .dashboard-product-section .preview-store-hero{min-height:140px}
-    .dashboard-product-section .preview-metrics{gap:10px}
-    .dashboard-product-section .preview-metric{grid-template-columns:34px minmax(0,1fr);gap:8px}
-    .dashboard-product-section .preview-metric-icon{width:34px;height:38px}
-    .dashboard-product-section .preview-metric strong{font-size:16px}
-  }
-  @media(max-width:600px){
-    .dashboard-product-section{padding-top:32px}
-    .dashboard-social-proof{gap:8px;margin-bottom:22px}
-    .proof-avatar{width:27px;height:27px;flex-basis:27px}
-    .dashboard-social-proof p{font-size:9px}
-    .dashboard-product-section .dashboard-product-preview{width:calc(100% - 20px);border-radius:6px 6px 0 0}
-    .dashboard-product-section .dashboard-preview{grid-template-columns:1fr;min-height:0}
-    .dashboard-product-section .preview-sidebar{display:none}
-    .dashboard-product-section .preview-main{padding:24px 14px 18px}
-    .dashboard-product-section .preview-main-head h2{font-size:19px}
-    .dashboard-product-section .preview-breadcrumb{margin:10px 0 20px}
-    .dashboard-product-section .preview-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px;padding-bottom:20px}
-    .dashboard-product-section .preview-visuals{grid-template-columns:1fr;gap:20px;padding:22px 0}
-    .dashboard-product-section .preview-store{min-height:165px}
-    .dashboard-product-section .preview-store-hero{min-height:115px}
-    .dashboard-product-section .preview-chart-wrap{display:none}
-    .dashboard-product-section .preview-lineup-head,.dashboard-product-section .preview-lineup-row{grid-template-columns:1.2fr .7fr .6fr}
-    .dashboard-product-section .preview-lineup-head span:last-child,.dashboard-product-section .preview-lineup-row span:last-child{display:none}
-  }
-
 </style>
 </head>
 <body>
@@ -1648,45 +1546,11 @@
           <p class="concept-note">These are exploratory design directions created for this case study. They illustrate a proposed design rationale and are not presented as outcomes of user testing or a documented historical selection process.</p>
         </div>
       </section>
-      <section class="dashboard-product-section" aria-labelledby="dashboard-product-heading">
-        <div class="dashboard-product-inner">
-          <div class="dashboard-social-proof" aria-label="UX.Report community">
-            <div class="dashboard-proof-avatars" aria-hidden="true">
-              <span class="proof-avatar proof-avatar-one"></span><span class="proof-avatar proof-avatar-two"></span><span class="proof-avatar proof-avatar-three"></span><span class="proof-avatar proof-avatar-four"></span>
-            </div>
-            <p><strong>2,200+ Designers, Marketers, Agencies, and</strong><br>Teams Optimize websites with UXReport</p>
-          </div>
-    <figure class="dashboard-product-preview" aria-label="Illustrative UX.Report Page Performance dashboard preview">
-      <div class="browser-bar" aria-hidden="true"><span class="browser-dot red"></span><span class="browser-dot yellow"></span><span class="browser-dot green"></span></div>
-      <div class="dashboard-preview">
-        <aside class="preview-sidebar" aria-hidden="true">
-          <div class="preview-brand"><i class="preview-brand-mark"></i>UXReport</div>
-          <nav class="preview-nav"><span>Overview</span><span class="active">Page Optimisations</span><span>Tests</span><span>Personalize</span></nav>
-          <div class="preview-sidebar-bottom"><span>♧ &nbsp; Documentation</span><span>◉ &nbsp; Support</span><span>▣ &nbsp; Billing</span></div>
-          <div class="preview-user"><span class="preview-user-avatar">J</span><span>John<small>john@example.com</small></span></div>
-        </aside>
-        <div class="preview-main">
-          <div class="preview-main-head"><h2>Page Performance</h2><span class="preview-toggle">Optimize Automatically <i></i></span></div>
-          <p class="preview-breadcrumb">Pages → gymshark → vital-seamless-tank-with...</p>
-          <div class="preview-metrics">
-            <div class="preview-metric"><span class="preview-metric-icon">◉</span><span><small class="preview-metric-label">Impressions</small><strong>22863 <em>↑ 14%</em></strong></span></div>
-            <div class="preview-metric"><span class="preview-metric-icon">◷</span><span><small class="preview-metric-label">Engagement</small><strong>12386 <em>↑ 224%</em></strong></span></div>
-            <div class="preview-metric"><span class="preview-metric-icon">◉</span><span><small class="preview-metric-label">Conversions</small><strong>240 <em>↑ 332%</em></strong></span></div>
-            <div class="preview-metric"><span class="preview-metric-icon">▤</span><span><small class="preview-metric-label">Variants</small><strong>66/100</strong></span></div>
-          </div>
-          <div class="preview-visuals">
-            <div class="preview-store" aria-hidden="true">
-              <div class="preview-store-top">Free standard shipping over $75</div><div class="preview-store-nav">Women &nbsp;&nbsp; Men &nbsp;&nbsp; Accessories</div>
-              <div class="preview-store-hero"><div class="preview-store-copy"><b>NOW LIVE: THE PERFECT LIFTER’S PANTS</b><span>SHOP NOW</span></div><div class="preview-mobile"><b>GYMSHARK</b><div></div><small>NEW IN: THE VIRAL DIPPED WAISTBAND</small></div></div>
-            </div>
-            <div class="preview-chart-wrap"><div class="preview-pie"></div><div class="preview-chart-legend"><span>Impressions</span><span>Engagement</span><span>Conversions</span></div></div>
-          </div>
-          <h3 class="preview-lineup-title">Current Lineup</h3>
-          <div class="preview-lineup"><div class="preview-lineup-head"><span>Variant</span><span>Severity</span><span>Confidence</span><span>Solution</span></div><div class="preview-lineup-row"><span>Improve product page clarity</span><span>High</span><span>94%</span><span>View solution</span></div><div class="preview-lineup-row"><span>Strengthen primary action</span><span>Medium</span><span>88%</span><span>View solution</span></div></div>
-        </div>
-      </div>
-      <figcaption class="preview-caption">Product interface preview based on the UX.Report dashboard screen. Metrics and content are shown as illustrative prototype data.</figcaption>
-    </figure>
+      <section class="dashboard-product-section concept-exploration" aria-labelledby="dashboard-product-heading">
+        <div class="dashboard-product-inner concept-inner">
+          <p class="concept-eyebrow">Product experience · UX.Report interface</p>
+          <h2 class="concept-title" id="dashboard-product-heading">See how UX.Report turns website data into optimisation opportunities</h2>
+          <p class="concept-lead">Explore the Page Performance dashboard and discover how UX.Report brings website insights, performance metrics and actionable recommendations together in one place.</p>
         </div>
       </section>
 
