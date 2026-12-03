@@ -1975,6 +1975,68 @@
 <style>
 /* UX.Report dashboard prototype screen */
 
+
+/* Page Performance detail screen */
+.uxdash-detail-view{min-height:100%;padding:72px 5.2% 36px;background:#19191c;color:#eee}
+.uxdash-detail-view[hidden]{display:none!important}
+.uxdash-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.uxdash-detail-title h2{font-size:25px;font-weight:400;letter-spacing:-.6px;margin:0 0 9px}
+.uxdash-detail-title p{font-size:9px;color:#929299;margin:0}
+.uxdash-detail-title p span{color:#d0d0d3}
+.uxdash-auto{display:flex;align-items:center;gap:9px;color:#ddd;font-size:9px;white-space:nowrap}
+.uxdash-auto input{appearance:none;width:25px;height:14px;border-radius:20px;background:#555;position:relative;cursor:pointer;margin:0}
+.uxdash-auto input:checked{background:#a6d86e}
+.uxdash-auto input:before{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;transition:transform .18s}
+.uxdash-auto input:checked:before{transform:translateX(11px)}
+.uxdash-detail-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:43px 0 30px;padding-bottom:29px;border-bottom:1px solid #35353a}
+.uxdash-detail-metric{display:flex;align-items:center;gap:13px;min-width:0;position:relative}
+.uxdash-metric-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:7px;background:#25252a;color:#c9cbd3;font-size:22px}
+.uxdash-metric-copy small{display:block;color:#9b9ba2;font-size:10px;margin-bottom:4px}
+.uxdash-metric-copy strong{font-size:23px;font-weight:500;line-height:1;letter-spacing:-.5px}
+.uxdash-metric-copy em{font-size:9px;font-style:normal;color:#a6d86e;margin-left:6px;white-space:nowrap}
+.uxdash-issue-outline{outline:2px solid #b6b65d;outline-offset:7px;border-radius:2px}
+.uxdash-issue-dot{position:absolute;top:-11px;right:-5px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:#b6b65d;color:#171717;font-size:9px;font-weight:700}
+.uxdash-detail-content{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(210px,.9fr);gap:5%;align-items:center;margin:34px 0 68px}
+.uxdash-store-preview{height:276px;position:relative;border-radius:6px;background:#f7f7f7;overflow:hidden;color:#111;box-shadow:0 12px 30px #0005}
+.uxdash-store-top{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:7px;color:#222}
+.uxdash-store-top b{font-size:11px;letter-spacing:-.5px}
+.uxdash-store-hero{height:183px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 0 3px;background:#ddd}
+.uxdash-store-photo{position:relative;overflow:hidden;background:linear-gradient(145deg,#8c8275,#d2c7b5 42%,#343638)}
+.uxdash-store-photo:nth-child(2){background:linear-gradient(145deg,#d9d2c7,#7b7468 48%,#b5a895)}
+.uxdash-store-photo:nth-child(3){background:linear-gradient(145deg,#534b47,#c6b8a8 50%,#343331)}
+.uxdash-store-photo:before{content:"";position:absolute;left:30%;top:12%;width:42%;height:88%;border-radius:45% 45% 12% 12%;background:linear-gradient(90deg,#28292a,#a8a39a 48%,#292a2b);transform:rotate(-5deg);opacity:.9}
+.uxdash-store-photo:nth-child(2):before{left:32%;width:38%;background:linear-gradient(90deg,#d8d1c5,#f0e9dd 45%,#858075)}
+.uxdash-store-photo:nth-child(3):before{background:linear-gradient(90deg,#292727,#b3a99b 48%,#292727)}
+.uxdash-store-caption{position:absolute;left:18px;top:35px;width:42%;color:white;text-shadow:0 1px 3px #000;font-size:17px;font-weight:800;line-height:1.05}
+.uxdash-store-caption small{display:block;margin-top:8px;font-size:6px;font-weight:400;line-height:1.4}
+.uxdash-store-cta{display:inline-block;margin-top:9px;padding:6px 12px;border-radius:15px;background:#fff;color:#111;font-size:6px;text-shadow:none}
+.uxdash-store-bottom{height:48px;padding:10px 18px;font-size:7px;color:#111}
+.uxdash-store-bottom b{display:block;font-size:9px;margin-top:3px}
+.uxdash-mobile-preview{position:absolute;right:-2px;top:29px;width:31%;height:260px;border:5px solid #242428;border-radius:12px;background:#f7f7f7;box-shadow:0 10px 28px #0009;overflow:hidden}
+.uxdash-mobile-top{height:24px;text-align:center;padding:8px 0;font-size:6px;color:#222}
+.uxdash-mobile-photo{height:145px;background:linear-gradient(145deg,#28292a,#b9a998 48%,#444);position:relative}
+.uxdash-mobile-photo:before{content:"";position:absolute;left:30%;top:8%;width:42%;height:95%;border-radius:45% 45% 10% 10%;background:linear-gradient(90deg,#242526,#c0b5a5 50%,#292a2a)}
+.uxdash-mobile-copy{padding:9px;color:#111;font-size:8px;font-weight:800;line-height:1.2}
+.uxdash-mobile-copy small{display:block;font-size:6px;font-weight:400;margin-top:5px}
+.uxdash-donut-wrap{display:flex;align-items:center;flex-direction:column;gap:17px}
+.uxdash-donut{width:min(230px,100%);aspect-ratio:1;border-radius:50%;background:conic-gradient(#4b4b53 0 65%,#34343b 65% 80%,#242429 80% 100%);position:relative}
+.uxdash-donut:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at center,transparent 0 99%,#19191c 100%)}
+.uxdash-donut-label{position:absolute;color:#eee;font-size:9px;z-index:1}
+.uxdash-donut-label.one{right:25%;bottom:31%}.uxdash-donut-label.two{left:19%;bottom:31%}.uxdash-donut-label.three{left:27%;top:29%}
+.uxdash-donut-legend{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.uxdash-donut-legend span{padding:6px 10px;border-radius:20px;background:#242429;color:#aaa;font-size:8px}
+.uxdash-lineup{margin-top:0}
+.uxdash-lineup-head{display:flex;align-items:center;gap:7px;margin-bottom:20px;font-size:16px;font-weight:400}
+.uxdash-lineup-head small{color:#888;font-size:10px}
+.uxdash-lineup-table{width:100%;border-collapse:collapse;background:#1f1f23;border-radius:6px;overflow:hidden;font-size:9px;color:#c4c4c8}
+.uxdash-lineup-table th{text-align:left;padding:13px 15px;color:#999;font-size:8px;font-weight:400;background:#242429}
+.uxdash-lineup-table td{padding:13px 15px;border-top:1px solid #303036}
+.uxdash-approve{padding:7px 12px;border:0;border-radius:18px;background:#eee;color:#171717;font-size:9px;white-space:nowrap;cursor:pointer}
+.uxdash-approve-wrap{display:inline-block;position:relative;padding:5px;outline:2px solid #b6b65d;outline-offset:2px}
+.uxdash-detail-back{border:0;background:transparent;color:#aaa;font-size:9px;padding:0;margin:0 0 17px;cursor:pointer}
+@media(max-width:850px){.uxdash-detail-view{padding:42px 18px 28px}.uxdash-detail-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.uxdash-detail-content{grid-template-columns:1fr;gap:30px}.uxdash-store-preview{max-width:620px}.uxdash-donut{width:190px}}
+@media(max-width:560px){.uxdash-detail-head{display:block}.uxdash-auto{margin-top:18px}.uxdash-detail-metrics{gap:20px 10px}.uxdash-metric-icon{width:35px;height:35px;flex-basis:35px;font-size:17px}.uxdash-metric-copy strong{font-size:18px}.uxdash-metric-copy em{display:block;margin:4px 0 0}.uxdash-store-preview{height:230px}.uxdash-store-hero{height:150px}.uxdash-store-caption{font-size:12px}.uxdash-mobile-preview{height:210px;width:32%}.uxdash-mobile-photo{height:115px}.uxdash-lineup-table{min-width:620px}.uxdash-lineup{overflow-x:auto}}
+
 /* Page Optimisations screen inside the dashboard preview */
 .uxdash-view-overview{display:flex;flex-direction:column;gap:13px;min-height:100%}
 .uxdash-view-overview[hidden]{display:none!important}
@@ -2103,6 +2165,42 @@
         </tbody>
       </table></div>
     </section>
+    <section class="uxdash-detail-view" id="uxdash-page-performance" hidden>
+      <button class="uxdash-detail-back" type="button">←　Page Optimisations</button>
+      <div class="uxdash-detail-head">
+        <header class="uxdash-detail-title"><h2>Page Performance</h2><p>Pages <span>→ gymshark---vital-seamless-tank-with...</span></p></header>
+        <label class="uxdash-auto">Optimize Automatically <input type="checkbox" checked aria-label="Optimize automatically"></label>
+      </div>
+      <div class="uxdash-detail-metrics uxdash-issue-outline" aria-label="Performance metrics highlighted as issue 1">
+        <span class="uxdash-issue-dot">1</span>
+        <div class="uxdash-detail-metric"><span class="uxdash-metric-icon">◉</span><span class="uxdash-metric-copy"><small>Impressions</small><strong>22863</strong><em>↑ 14%</em></span></div>
+        <div class="uxdash-detail-metric"><span class="uxdash-metric-icon">◷</span><span class="uxdash-metric-copy"><small>Engagement</small><strong>12386</strong><em>↑ 224%</em></span></div>
+        <div class="uxdash-detail-metric"><span class="uxdash-metric-icon">♧</span><span class="uxdash-metric-copy"><small>Conversions</small><strong>240</strong><em>↑ 332%</em></span></div>
+        <div class="uxdash-detail-metric"><span class="uxdash-metric-icon">▣</span><span class="uxdash-metric-copy"><small>Variants</small><strong>66/100</strong></span></div>
+      </div>
+      <div class="uxdash-detail-content">
+        <div class="uxdash-store-preview" aria-label="Gymshark desktop and mobile page previews">
+          <div class="uxdash-store-top"><span>Women　 Men　 Accessories</span><b>GYMSHARK</b><span>⌕　♡　▢</span></div>
+          <div class="uxdash-store-hero">
+            <div class="uxdash-store-photo"></div><div class="uxdash-store-photo"></div><div class="uxdash-store-photo"></div>
+            <div class="uxdash-store-caption">NOW LIVE: THE PERFECT LIFTER'S PANTS<small>Oversized so you look big, durable enough to wear daily. Subtle colours and standout prints that look sick.</small><span class="uxdash-store-cta">SHOP NOW</span></div>
+          </div>
+          <div class="uxdash-store-bottom">WOMENS <b>THE VIRAL DIPPED WAISTBAND LEGGING IS BACK</b></div>
+          <div class="uxdash-mobile-preview"><div class="uxdash-mobile-top">GYMSHARK　⌕　▢</div><div class="uxdash-mobile-photo"></div><div class="uxdash-mobile-copy">NEW IN: THE VIRAL DIPPED WAISTBAND<small>Waist-enhancing. Made for lifting.</small></div></div>
+        </div>
+        <div class="uxdash-donut-wrap"><div class="uxdash-donut"><span class="uxdash-donut-label one">65%</span><span class="uxdash-donut-label two">15%</span><span class="uxdash-donut-label three">25%</span></div><div class="uxdash-donut-legend"><span>Impressions</span><span>Engagement</span><span>Conversions</span></div></div>
+      </div>
+      <section class="uxdash-lineup">
+        <h3 class="uxdash-lineup-head">Current Lineup <small>ⓘ</small></h3>
+        <table class="uxdash-lineup-table">
+          <thead><tr><th>Variant</th><th>Severity</th><th>Confidence</th><th>Solution</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Headline Descriptiveness and Clear Value Proposition</td><td>High</td><td>92%</td><td>Clarify the main benefit in the hero headline</td><td><button class="uxdash-approve" type="button">Preview</button> <span class="uxdash-approve-wrap"><button class="uxdash-approve" type="button">✧ Approve variation</button></span></td></tr>
+            <tr><td>Improve Product Page Trust Signals</td><td>Medium</td><td>86%</td><td>Add visible customer proof near the CTA</td><td><button class="uxdash-approve" type="button">Preview</button> <button class="uxdash-approve" type="button">Approve variation</button></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
   </div>
 </section>
 
@@ -2155,16 +2253,19 @@
  const pagesNav=dashboard?.querySelector('#uxdash-nav-pages');
  const overviewView=dashboard?.querySelector('.uxdash-view-overview');
  const pagesView=dashboard?.querySelector('#uxdash-page-optimisations');
+ const performanceView=dashboard?.querySelector('#uxdash-page-performance');
  const setDashboardView=(view)=>{
-   const showPages=view==='pages';
-   overviewView?.toggleAttribute('hidden',showPages);
-   pagesView?.toggleAttribute('hidden',!showPages);
-   overviewNav?.classList.toggle('active',!showPages);
-   pagesNav?.classList.toggle('active',showPages);
+   overviewView?.toggleAttribute('hidden',view!=='overview');
+   pagesView?.toggleAttribute('hidden',view!=='pages');
+   performanceView?.toggleAttribute('hidden',view!=='performance');
+   overviewNav?.classList.toggle('active',view==='overview');
+   pagesNav?.classList.toggle('active',view==='pages'||view==='performance');
    if(viewport) viewport.scrollTo({top:0});
  };
  overviewNav?.addEventListener('click',()=>setDashboardView('overview'));
  pagesNav?.addEventListener('click',()=>setDashboardView('pages'));
+ dashboard?.querySelectorAll('.uxdash-view-btn').forEach(button=>button.addEventListener('click',()=>setDashboardView('performance')));
+ performanceView?.querySelector('.uxdash-detail-back')?.addEventListener('click',()=>setDashboardView('pages'));
  const pageSearch=dashboard?.querySelector('.uxdash-search input');
  pageSearch?.addEventListener('input',()=>{
    const q=pageSearch.value.toLowerCase();
