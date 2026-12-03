@@ -1925,28 +1925,111 @@
 
 
 
+<style>
+/* UX.Report improved onboarding prototype — step 2 */
+.ux-onboarding-overlay{position:fixed;inset:0;z-index:99999;display:none;background:#111;color:#f5f5f5;font-family:inherit;overflow:auto}
+.ux-onboarding-overlay.is-open{display:flex;flex-direction:column}
+.ux-onboarding-topbar{height:57px;flex:0 0 57px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #252525;background:#111}
+.ux-onboarding-back{position:absolute;left:25px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#eee;font-size:25px;cursor:pointer}
+.ux-onboarding-steps{display:flex;align-items:center;gap:12px;font-size:10px;color:#c5c5c9;white-space:nowrap}
+.ux-onboarding-step{display:flex;align-items:center;gap:10px}
+.ux-onboarding-step b{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#29292d;color:#aaa;font-size:10px;font-weight:500}
+.ux-onboarding-step.done b{background:#26301d;color:#d5ef7c;font-size:14px}
+.ux-onboarding-step.active b{background:#303034;color:#fff}
+.ux-onboarding-step-line{width:38px;height:1px;background:#303034}
+.ux-onboarding-content{flex:1;min-height:calc(100vh - 57px);display:grid;grid-template-columns:1fr 1fr}
+.ux-onboarding-left{display:flex;align-items:center;justify-content:center;padding:56px 8vw;background:#121212}
+.ux-onboarding-form-content{width:min(100%,362px);text-align:left}
+.ux-onboarding-progress{display:flex;align-items:center;gap:8px;margin-bottom:29px;color:#c5c5c9;font-size:11px}
+.ux-onboarding-progress-track{display:flex;gap:4px}
+.ux-onboarding-progress-track i{display:block;width:7px;height:7px;border-radius:50%;background:#555}
+.ux-onboarding-progress-track i:first-child{width:22px;border-radius:8px;background:#d5ef7c}
+.ux-onboarding-form-content h2{margin:0 0 7px;font-size:17px;font-weight:650;letter-spacing:-.3px}
+.ux-onboarding-help{margin:0 0 10px;color:#aeb0b6;font-size:11px}
+.ux-onboarding-textarea{width:100%;height:86px;resize:vertical;padding:11px;border:1px solid #38383c;border-radius:6px;background:#242426;color:#bfc0c6;font:11px/1.45 inherit;outline:none}
+.ux-onboarding-textarea:focus{border-color:#777}
+.ux-onboarding-actions{display:flex;gap:8px;margin-top:34px}
+.ux-onboarding-actions button{height:28px;padding:0 13px;border:1px solid #36363a;border-radius:7px;background:transparent;color:#eee;font:10px inherit;cursor:pointer}
+.ux-onboarding-actions .primary{background:#2d2d31;border-color:#2d2d31}
+.ux-onboarding-right{display:flex;align-items:center;justify-content:center;padding:40px 5vw;background:#1b1b1d}
+.ux-onboarding-site-card{width:min(100%,554px);padding:14px 14px 17px;border-radius:17px;background:#29292c;box-shadow:0 18px 55px rgba(0,0,0,.24)}
+.ux-onboarding-browser{height:294px;overflow:hidden;border-radius:6px;background:#f4f4f4;color:#111}
+.ux-onboarding-browser-bar{height:41px;padding:8px 13px;display:flex;justify-content:space-between;align-items:center;background:#fafafa;font-size:7px;color:#555}
+.ux-onboarding-brand{font-size:9px;font-weight:900;letter-spacing:-.5px;color:#111}
+.ux-onboarding-site-nav{height:20px;display:flex;justify-content:center;gap:24px;align-items:center;background:#fff;font-size:6px;font-weight:700}
+.ux-onboarding-sale{height:15px;display:grid;place-items:center;background:#eee;font-size:6px;font-weight:700}
+.ux-onboarding-hero{height:218px;position:relative;display:flex;align-items:center;padding:20px 16px;background:linear-gradient(90deg,rgba(0,0,0,.46),rgba(0,0,0,.02)),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&auto=format&fit=crop') center 38%/cover}
+.ux-onboarding-hero-copy{max-width:145px;color:white}
+.ux-onboarding-hero-copy strong{display:block;font-size:16px;line-height:1.05;font-weight:900}
+.ux-onboarding-hero-copy small{display:block;margin:7px 0;font-size:6px}
+.ux-onboarding-hero-copy span{display:inline-block;padding:5px 10px;border-radius:20px;background:#fff;color:#111;font-size:6px;font-weight:800}
+.ux-onboarding-products{height:0;background:#fff}
+.ux-onboarding-site-meta{display:flex;align-items:center;gap:9px;margin-top:11px;color:#eee;font-size:11px}
+.ux-onboarding-site-icon{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:#eee;color:#222;font-size:10px}
+.ux-onboarding-site-sub{margin:3px 0 0 25px;color:#aaa;font-size:10px}
+.ux-onboarding-toast{min-height:16px;margin:12px 0 0;color:#d5ef7c;font-size:11px}
+@media(max-width:760px){.ux-onboarding-steps{gap:5px;font-size:8px}.ux-onboarding-step{gap:5px}.ux-onboarding-step-line{width:12px}.ux-onboarding-content{grid-template-columns:1fr}.ux-onboarding-left{padding:48px 25px}.ux-onboarding-right{padding:25px 18px 40px;min-height:360px}.ux-onboarding-browser{height:230px}.ux-onboarding-hero{height:154px}.ux-onboarding-topbar{justify-content:flex-end;padding-right:14px}.ux-onboarding-back{left:10px}}
+</style>
+<div class="ux-onboarding-overlay" id="ux-onboarding" aria-hidden="true">
+  <header class="ux-onboarding-topbar">
+    <button class="ux-onboarding-back" type="button" aria-label="Back to homepage">←</button>
+    <nav class="ux-onboarding-steps" aria-label="Audit setup progress">
+      <span class="ux-onboarding-step done"><b>✓</b>Add URL</span><i class="ux-onboarding-step-line"></i>
+      <span class="ux-onboarding-step active"><b>2</b>Provide Context</span><i class="ux-onboarding-step-line"></i>
+      <span class="ux-onboarding-step"><b>3</b>Set Objectives</span><i class="ux-onboarding-step-line"></i>
+      <span class="ux-onboarding-step"><b>4</b>Run an Audit</span>
+    </nav>
+  </header>
+  <main class="ux-onboarding-content">
+    <section class="ux-onboarding-left">
+      <div class="ux-onboarding-form-content">
+        <div class="ux-onboarding-progress"><span>1/4</span><span class="ux-onboarding-progress-track"><i></i><i></i><i></i><i></i></span></div>
+        <h2>What's your site about?</h2>
+        <p class="ux-onboarding-help">Help us refine the summary:</p>
+        <textarea class="ux-onboarding-textarea" readonly aria-label="Website summary">Gymshark.com is an online retail platform specializing in fitness apparel and accessories, designed to enhance athletic performance and comfort for individuals engaged in various physical activities.</textarea>
+        <div class="ux-onboarding-actions"><button type="button" class="ux-onboarding-prev">← Previous</button><button type="button" class="primary ux-onboarding-next">Next →</button></div>
+        <p class="ux-onboarding-toast" aria-live="polite"></p>
+      </div>
+    </section>
+    <aside class="ux-onboarding-right">
+      <div class="ux-onboarding-site-card">
+        <div class="ux-onboarding-browser">
+          <div class="ux-onboarding-browser-bar"><span class="ux-onboarding-brand">GYMSHARK ↗</span><span>Account&nbsp;&nbsp; Accessibility Statement&nbsp;&nbsp; Help&nbsp;&nbsp; Shop Gift</span></div>
+          <div class="ux-onboarding-site-nav">WOMEN　 MEN　 ACCESSORIES　　⌕ Search　 ♡</div>
+          <div class="ux-onboarding-sale">GET THE NEWEST GYM WEAR FOR LESS</div>
+          <div class="ux-onboarding-hero"><div class="ux-onboarding-hero-copy"><strong>THE SPRING MUST-HAVES</strong><small>The best collections for this season's training.</small><span>SHOP WOMEN</span></div></div>
+        </div>
+        <div class="ux-onboarding-site-meta"><span class="ux-onboarding-site-icon">↗</span><span>gymshark.com</span><span>↗</span></div>
+        <p class="ux-onboarding-site-sub">Gymshark Official Store · Gym Clothes &amp; Workout Clothes</p>
+      </div>
+    </aside>
+  </main>
+</div>
 <script>
 (() => {
  const root=document.querySelector('.uxref-shell');
- if(!root || root.dataset.ready) return;
- root.dataset.ready='true';
+ if(!root || root.dataset.onboardingReady) return;
+ root.dataset.onboardingReady='true';
  const form=root.querySelector('.uxref-form');
  const input=root.querySelector('#uxref-url');
- const feedback=root.querySelector('.uxref-feedback');
- const demo=root.querySelector('.uxref-demo');
- if(demo && 'IntersectionObserver' in window){
-   const observer=new IntersectionObserver(entries=>{
-     entries.forEach(entry=>{
-       if(entry.isIntersecting){demo.classList.add('is-visible');observer.unobserve(demo);}
-     });
-   },{threshold:0.16});
-   observer.observe(demo);
- } else { demo?.classList.add('is-visible'); }
+ const overlay=document.getElementById('ux-onboarding');
+ const close=overlay?.querySelector('.ux-onboarding-back');
+ const previous=overlay?.querySelector('.ux-onboarding-prev');
+ const next=overlay?.querySelector('.ux-onboarding-next');
+ const toast=overlay?.querySelector('.ux-onboarding-toast');
+ input?.addEventListener('focus',()=>{if(!input.value.trim()) input.value='https://gymshark.com';});
+ input?.addEventListener('click',()=>{if(!input.value.trim()) input.value='https://gymshark.com';});
+ const open=()=>{overlay?.classList.add('is-open');overlay?.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';};
+ const hide=()=>{overlay?.classList.remove('is-open');overlay?.setAttribute('aria-hidden','true');document.body.style.overflow='';};
  form?.addEventListener('submit',event=>{
    event.preventDefault();
-   if(!input.checkValidity()){input.reportValidity();return;}
-   feedback.textContent='This is an interactive visual prototype. Report generation is not connected yet.';
+   input.value='https://gymshark.com';
+   open();
  });
+ close?.addEventListener('click',hide);
+ previous?.addEventListener('click',hide);
+ next?.addEventListener('click',()=>{if(toast)toast.textContent='The next onboarding screen will be added in the next prototype step.';});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape' && overlay?.classList.contains('is-open'))hide();});
 })();
 </script>
 </body>
