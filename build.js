@@ -3,7 +3,7 @@ const path = require("node:path");
 
 const root = __dirname;
 const partsDir = path.join(root, "assets", "video-parts");
-const uploadedVideoPath = path.join(partsDir, "uxreport-demo.mp4");
+const uploadedVideoPath = path.join(root, "uxreport-demo-under25mb.mp4");
 const parts = fs.readdirSync(partsDir)
   .filter((name) => /^part-\d{3}\.txt$/.test(name))
   .sort();
@@ -103,4 +103,4 @@ for (const name of ["index.html", "usability-review.html"]) {
   fs.copyFileSync(path.join(root, name), path.join(output, name));
 }
 fs.writeFileSync(path.join(output, "video.mp4"), fastStartVideo);
-console.log(`Built UX.Report static site using ${usingUploadedVideo ? "uploaded uxreport-demo.mp4" : parts.length + " legacy video fragments"} (${fastStartVideo.length} bytes, fast-start MP4).`);
+console.log(`Built UX.Report static site using ${usingUploadedVideo ? "uploaded uxreport-demo-under25mb.mp4" : parts.length + " legacy video fragments"} (${fastStartVideo.length} bytes, fast-start MP4).`);
