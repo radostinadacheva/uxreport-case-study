@@ -1028,18 +1028,119 @@
 
 
 
-  /* Product experience section — follows the case-study editorial heading style */
-  .dashboard-product-section{
-    width:100%;margin:112px auto 0;padding:0 24px 24px;
-    color:#171717;background:#fff;overflow:hidden
-  }
-  .dashboard-product-inner{width:min(1220px,100%);margin:0 auto}
+
+  /* Interactive landing-page prototype */
+  .dashboard-product-section{width:100%;margin:112px auto 0;padding:0 24px 70px;color:#171717;background:#fff;overflow:visible}
+  .dashboard-product-inner{width:min(1220px,100%);margin:0 auto 42px}
   .dashboard-product-section .concept-eyebrow{margin-bottom:16px}
   .dashboard-product-section .concept-title{max-width:900px}
   .dashboard-product-section .concept-lead{max-width:780px}
-  @media(max-width:700px){
-    .dashboard-product-section{margin-top:76px;padding:0 18px 24px}
+  .landing-prototype-shell{width:min(1220px,100%);margin:0 auto;border:1px solid #d9d9dd;border-radius:13px;background:#f4f4f5;overflow:hidden;box-shadow:0 24px 70px rgba(20,20,30,.12)}
+  .landing-prototype-topbar{height:42px;display:flex;align-items:center;justify-content:center;position:relative;background:#f0f0f1;border-bottom:1px solid #dedee1;color:#777;font:11px/1.2 Arial,sans-serif}
+  .prototype-window-dots{position:absolute;left:15px;display:flex;gap:5px}
+  .prototype-window-dots i{width:7px;height:7px;border-radius:50%;background:#c7c7ca}
+  .prototype-window-dots i:first-child{background:#e58b86}.prototype-window-dots i:nth-child(2){background:#e4c16f}.prototype-window-dots i:nth-child(3){background:#83b98a}
+  .prototype-topbar-label{position:absolute;right:15px;color:#9b9ba0}
+  .landing-prototype-viewport{height:730px;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;background:#08090b;scrollbar-color:#777 #171719;scrollbar-width:thin}
+  .lp-page{--lp-lime:#d8f28a;--lp-ink:#090a0c;min-height:100%;background:#08090b;color:#f7f7f7;font-family:Inter,Arial,sans-serif}
+  .lp-page *{box-sizing:border-box}
+  .lp-page a{color:inherit;text-decoration:none}
+  .lp-nav{height:74px;max-width:1100px;margin:auto;padding:0 30px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.09)}
+  .lp-brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:-.4px}
+  .lp-brand-mark{font-size:22px;color:var(--lp-lime)}
+  .lp-nav nav{display:flex;gap:29px;color:#c5c6ca;font-size:11px}
+  .lp-nav nav a,.lp-text-link,.lp-footer a{transition:color .2s ease}
+  .lp-nav nav a:hover,.lp-text-link:hover,.lp-footer a:hover{color:var(--lp-lime)}
+  .lp-nav-cta,.lp-primary-button{display:inline-flex;align-items:center;gap:15px;padding:12px 17px;border-radius:5px;background:var(--lp-lime);color:#111!important;font-size:11px;font-weight:700;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+  .lp-nav-cta:hover,.lp-primary-button:hover{transform:translateY(-2px);background:#e6ffab;box-shadow:0 8px 24px rgba(216,242,138,.2)}
+  .lp-hero{max-width:1100px;min-height:490px;margin:auto;padding:72px 30px 60px;display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:36px}
+  .lp-kicker,.lp-section-kicker{font-size:9px;letter-spacing:1.6px;font-weight:700;color:var(--lp-lime)}
+  .lp-kicker{display:flex;align-items:center;gap:8px}
+  .lp-kicker span,.lp-live i{width:6px;height:6px;border-radius:50%;background:var(--lp-lime);display:inline-block}
+  .lp-hero h3{max-width:480px;margin:22px 0 18px;font-size:clamp(36px,4.4vw,58px);line-height:1.02;letter-spacing:-2.7px;font-weight:600}
+  .lp-hero h3 em,.lp-product-intro h4 em,.lp-how h4 em,.lp-final-cta h4 em{font-style:normal;color:var(--lp-lime)}
+  .lp-hero-description{max-width:400px;color:#b5b6bc;font-size:13px;line-height:1.75}
+  .lp-hero-actions{display:flex;align-items:center;gap:22px;margin-top:27px}
+  .lp-primary-button{padding:15px 19px;font-size:12px}
+  .lp-text-link{font-size:11px;color:#ddd}
+  .lp-proof{display:flex;align-items:center;gap:12px;margin-top:42px}
+  .lp-mini-avatars{display:flex;padding-left:4px}
+  .lp-mini-avatars i{display:grid;place-items:center;width:27px;height:27px;margin-left:-4px;border:2px solid #08090b;border-radius:50%;background:#b89a7e;color:#171717;font-size:9px;font-style:normal;font-weight:700}
+  .lp-mini-avatars i:nth-child(2){background:#d5b59c}.lp-mini-avatars i:nth-child(3){background:#a9a16f}.lp-mini-avatars i:nth-child(4){background:#d2c7b1}
+  .lp-proof p{margin:0;color:#9fa0a7;font-size:9px;line-height:1.5}.lp-proof strong{color:#e8e8ea}
+  .lp-hero-art{position:relative;min-width:0;padding:22px 0}
+  .lp-glow{position:absolute;inset:8% 3%;background:radial-gradient(ellipse,rgba(180,211,110,.16),transparent 68%);filter:blur(20px)}
+  .lp-dash-window{position:relative;display:grid;grid-template-columns:104px 1fr;min-height:315px;border:1px solid #3a3b40;border-radius:9px;background:#191a1e;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden;transform:perspective(1000px) rotateY(-5deg)}
+  .lp-dash-sidebar{padding:16px 10px;background:#0d0e10;border-right:1px solid #303137;display:flex;flex-direction:column;gap:17px;color:#92939a;font-size:8px}
+  .lp-dash-sidebar b{margin-bottom:21px;color:#f5f5f5;font-size:9px}.lp-dash-sidebar .selected{color:#fff;border-left:2px solid var(--lp-lime);padding-left:8px;margin-left:-10px}
+  .lp-dash-content{padding:21px 19px}
+  .lp-dash-heading{display:flex;justify-content:space-between;align-items:center}.lp-dash-heading div{display:grid;gap:5px}.lp-dash-heading small,.lp-floating-score small{font-size:7px;letter-spacing:1px;color:#999}.lp-dash-heading strong{font-size:17px;font-weight:500}
+  .lp-live{font-size:7px;color:#c5c5c9}.lp-live i{width:5px;height:5px;margin-right:4px}
+  .lp-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0 13px}
+  .lp-stat-grid div{padding:10px 8px;background:#24252a;border:1px solid #303137;border-radius:5px;display:grid;gap:6px}
+  .lp-stat-grid small{font-size:7px;color:#a6a7ae}.lp-stat-grid b{font-size:16px}.lp-stat-grid em{font-size:7px;color:var(--lp-lime);font-style:normal}
+  .lp-chart{padding:12px 12px 10px;background:#222329;border:1px solid #303137;border-radius:5px}
+  .lp-chart-head{display:flex;justify-content:space-between;color:#aaa;font-size:7px}.lp-chart-head b{color:#eee;font-size:8px}
+  .lp-chart-bars{height:83px;display:flex;align-items:end;gap:7px;padding-top:12px;border-bottom:1px solid #414249;background:repeating-linear-gradient(to bottom,transparent 0 20px,rgba(255,255,255,.05) 21px)}
+  .lp-chart-bars i{flex:1;display:block;background:linear-gradient(to top,#9ebc5d,#d8f28a);border-radius:2px 2px 0 0;opacity:.85}
+  .lp-recommendation{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px;background:#242a1d;border:1px solid #4b5933;border-radius:5px}
+  .lp-recommendation>span{color:var(--lp-lime);font-size:16px}.lp-recommendation div{display:grid;gap:4px;flex:1}.lp-recommendation b{font-size:7px}.lp-recommendation small{font-size:6px;color:#b9bbc0}.lp-recommendation label{font-size:7px;color:var(--lp-lime)}
+  .lp-floating-score{position:absolute;right:-15px;bottom:1px;padding:13px 17px;border:1px solid #44464b;border-radius:7px;background:#202126;box-shadow:0 12px 28px rgba(0,0,0,.4);display:grid;gap:4px}
+  .lp-floating-score b{font-size:25px}.lp-floating-score b span{font-size:12px;color:#888}.lp-floating-score em{font-size:7px;color:var(--lp-lime);font-style:normal}
+  .lp-product-intro{padding:78px 24px 42px;text-align:center;border-top:1px solid #25262a}
+  .lp-product-intro h4,.lp-how h4,.lp-final-cta h4{margin:17px 0;font-size:clamp(28px,3.3vw,42px);line-height:1.12;letter-spacing:-1.6px}
+  .lp-product-intro>p:last-child{max-width:560px;margin:0 auto;color:#aeb0b6;font-size:12px;line-height:1.8}
+  .lp-benefits{max-width:1040px;margin:0 auto;padding:32px 28px 86px;display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+  .lp-benefits article{position:relative;padding:24px 21px 22px;border:1px solid #303137;border-radius:7px;background:#121316;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+  .lp-benefits article:hover{transform:translateY(-5px);border-color:#879e53;background:#191c16}
+  .lp-benefits article>span{position:absolute;right:18px;top:17px;color:#666;font-size:9px}
+  .lp-benefit-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:6px;background:#252a1e;color:var(--lp-lime);font-size:18px}
+  .lp-benefits h5{margin:19px 0 9px;font-size:14px}.lp-benefits p{min-height:58px;margin:0;color:#aeb0b6;font-size:10px;line-height:1.7}
+  .lp-benefits article>a{display:inline-block;margin-top:17px;color:var(--lp-lime);font-size:9px;transition:transform .2s ease}.lp-benefits article>a:hover{transform:translateX(4px)}
+  .lp-how{padding:70px max(7%,30px);display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;background:#111216;border-top:1px solid #292a2f;border-bottom:1px solid #292a2f}
+  .lp-how>div>p:last-child{max-width:320px;color:#aeb0b6;font-size:11px;line-height:1.8}
+  .lp-how ol{list-style:none;padding:0;margin:0;display:grid;gap:0}
+  .lp-how li{display:flex;gap:18px;padding:17px 0;border-bottom:1px solid #303137}.lp-how li:first-child{padding-top:0}.lp-how li>b{color:var(--lp-lime);font-size:11px}.lp-how li span{display:grid;gap:6px}.lp-how li strong{font-size:12px}.lp-how li small{color:#aeb0b6;font-size:10px}
+  .lp-final-cta{padding:83px 22px 86px;text-align:center;background:radial-gradient(ellipse at 50% 110%,rgba(180,211,110,.13),transparent 60%)}
+  .lp-final-cta>p:not(.lp-section-kicker){color:#aeb0b6;font-size:11px}
+  .lp-audit-form{max-width:530px;margin:25px auto 10px;padding:5px;display:flex;gap:5px;border:1px solid #4a4b50;border-radius:6px;background:#17181b}
+  .lp-audit-form input{flex:1;min-width:0;padding:0 12px;border:0;outline:0;background:transparent;color:#fff;font-size:10px}
+  .lp-audit-form input::placeholder{color:#888}
+  .lp-audit-form button{padding:13px 16px;border:0;border-radius:4px;background:var(--lp-lime);color:#111;font-size:10px;font-weight:700;cursor:pointer;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+  .lp-audit-form button:hover{transform:translateY(-2px);background:#e6ffab;box-shadow:0 7px 20px rgba(216,242,138,.2)}
+  .lp-form-feedback{color:#8f9097;font-size:8px}
+  .lp-footer{max-width:1100px;margin:auto;padding:22px 30px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #292a2f;color:#9b9ca3;font-size:9px}
+  .lp-footer .lp-brand{color:#fff;font-size:12px}
+  .prototype-hint{margin:12px 0 0;text-align:center;color:#777;font-size:10px}.prototype-hint span{color:#a95173;font-size:14px;margin-right:5px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media(max-width:800px){
+    .dashboard-product-section{margin-top:76px;padding:0 14px 52px}
+    .landing-prototype-viewport{height:660px}
+    .lp-nav{padding:0 18px}.lp-nav nav{gap:14px}.lp-nav-cta{padding:10px;font-size:9px}
+    .lp-hero{grid-template-columns:1fr;padding:48px 24px 45px;gap:20px}
+    .lp-hero h3{max-width:600px}.lp-hero-art{max-width:620px;width:100%;margin:0 auto}
+    .lp-benefits{padding:20px 20px 55px}
+    .lp-how{gap:25px;padding:55px 28px}
   }
+  @media(max-width:560px){
+    .dashboard-product-inner{margin-bottom:28px}
+    .landing-prototype-topbar{justify-content:flex-end;padding-right:12px}
+    .prototype-topbar-label{display:none}
+    .landing-prototype-viewport{height:620px}
+    .lp-nav{height:60px}.lp-nav nav{display:none}.lp-brand{font-size:13px}.lp-nav-cta{font-size:8px}
+    .lp-hero{padding:42px 19px 32px}.lp-hero h3{font-size:39px;letter-spacing:-1.8px}
+    .lp-hero-description{font-size:11px}.lp-hero-actions{gap:13px;flex-wrap:wrap}
+    .lp-dash-window{grid-template-columns:75px 1fr;min-height:260px}
+    .lp-dash-sidebar{font-size:6px;padding:12px 7px;gap:14px}.lp-dash-sidebar b{font-size:7px}
+    .lp-dash-content{padding:14px 10px}.lp-dash-heading strong{font-size:13px}.lp-stat-grid{gap:4px}.lp-stat-grid div{padding:7px 5px}.lp-stat-grid b{font-size:12px}
+    .lp-chart-bars{height:60px;gap:4px}.lp-floating-score{right:-5px;padding:9px 11px}.lp-floating-score b{font-size:20px}
+    .lp-product-intro{padding:58px 18px 25px}.lp-benefits{grid-template-columns:1fr;padding:20px 18px 55px}.lp-benefits p{min-height:0}
+    .lp-how{grid-template-columns:1fr;padding:48px 22px;gap:30px}
+    .lp-final-cta{padding:60px 17px}.lp-audit-form{flex-direction:column;padding:7px}.lp-audit-form input{min-height:42px}.lp-audit-form button{min-height:42px}
+    .lp-footer{padding:18px;gap:10px;flex-wrap:wrap}.lp-footer>span{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){.lp-page *{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -1547,12 +1648,87 @@
         </div>
       </section>
       <section class="dashboard-product-section concept-exploration" aria-labelledby="dashboard-product-heading">
-        <div class="dashboard-product-inner concept-inner">
-          <p class="concept-eyebrow">Final prototype · Design refinement</p>
-          <h2 class="concept-title" id="dashboard-product-heading">From usability findings to a refined UX.Report experience</h2>
-          <p class="concept-lead">Building on the selected concept, we refined the landing page to address the issues identified during the usability review — making the product easier to understand, strengthening the primary call to action, and showing visitors what they can expect from the platform.</p>
-        </div>
-      </section>
+  <div class="dashboard-product-inner concept-inner">
+    <p class="concept-eyebrow">Final prototype · Design refinement</p>
+    <h2 class="concept-title" id="dashboard-product-heading">From usability findings to a refined UX.Report experience</h2>
+    <p class="concept-lead">Building on the selected concept, we refined the landing page to address the issues identified during the usability review — making the product easier to understand, strengthening the primary call to action, and showing visitors what they can expect from the platform.</p>
+  </div>
+
+  <div class="landing-prototype-shell" aria-label="Interactive preview of the redesigned UX.Report landing page">
+    <div class="landing-prototype-topbar">
+      <div class="prototype-window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <span>ux.report</span>
+      <span class="prototype-topbar-label">Interactive landing page prototype</span>
+    </div>
+    <div class="landing-prototype-viewport" tabindex="0" aria-label="Scroll inside to explore the redesigned landing page">
+      <div class="lp-page">
+        <header class="lp-nav">
+          <a class="lp-brand" href="#lp-home" aria-label="UX.Report home"><span class="lp-brand-mark">✳</span> UX.Report</a>
+          <nav aria-label="Prototype navigation">
+            <a href="#lp-product">Product</a><a href="#lp-benefits">Benefits</a><a href="#lp-how">How it works</a>
+          </nav>
+          <a class="lp-nav-cta" href="#lp-audit">Run a Free Report <span>↗</span></a>
+        </header>
+
+        <main>
+          <section class="lp-hero" id="lp-home">
+            <div class="lp-hero-copy">
+              <p class="lp-kicker"><span></span> WEBSITE OPTIMIZATION, MADE CLEAR</p>
+              <h3>Turn your website into your <em>best-performing</em> asset.</h3>
+              <p class="lp-hero-description">UX.Report analyses your website, uncovers usability and conversion issues, and gives you clear recommendations to improve performance.</p>
+              <div class="lp-hero-actions">
+                <a class="lp-primary-button" href="#lp-audit">Run a Free Report <span>→</span></a>
+                <a class="lp-text-link" href="#lp-product">Explore the platform <span>↓</span></a>
+              </div>
+              <div class="lp-proof"><div class="lp-mini-avatars"><i>J</i><i>M</i><i>A</i><i>S</i></div><p><strong>2,200+ teams</strong><br/>optimise their websites with UX.Report</p></div>
+            </div>
+            <div class="lp-hero-art" aria-label="Preview of the UX.Report analytics dashboard">
+              <div class="lp-glow"></div>
+              <div class="lp-dash-window">
+                <div class="lp-dash-sidebar"><b>✳ UXReport</b><span class="selected">Overview</span><span>Page Optimisations</span><span>Tests</span><span>Personalize</span></div>
+                <div class="lp-dash-content">
+                  <div class="lp-dash-heading"><div><small>WEBSITE OVERVIEW</small><strong>Page Performance</strong></div><span class="lp-live"><i></i> Live data</span></div>
+                  <div class="lp-stat-grid">
+                    <div><small>Impressions</small><b>22,863</b><em>↑ 14%</em></div>
+                    <div><small>Engagement</small><b>12,386</b><em>↑ 22%</em></div>
+                    <div><small>Conversions</small><b>240</b><em>↑ 33%</em></div>
+                  </div>
+                  <div class="lp-chart"><div class="lp-chart-head"><b>Performance overview</b><span>Last 30 days⌄</span></div><div class="lp-chart-bars"><i style="height:34%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:76%"></i><i style="height:68%"></i><i style="height:91%"></i><i style="height:82%"></i><i style="height:100%"></i><i style="height:88%"></i><i style="height:96%"></i></div></div>
+                  <div class="lp-recommendation"><span>✦</span><div><b>Optimisation opportunity detected</b><small>Improve the visibility of your primary call to action.</small></div><label>View</label></div>
+                </div>
+              </div>
+              <div class="lp-floating-score"><small>WEBSITE SCORE</small><b>86<span>/100</span></b><em>↑ 12 points this month</em></div>
+            </div>
+          </section>
+
+          <section class="lp-product-intro" id="lp-product">
+            <p class="lp-section-kicker">A CLEARER VIEW OF YOUR WEBSITE</p>
+            <h4>Everything you need to make<br/><em>smarter optimisation decisions.</em></h4>
+            <p>From the first audit to actionable next steps, UX.Report brings your website’s performance and improvement opportunities into one focused workspace.</p>
+          </section>
+          <section class="lp-benefits" id="lp-benefits">
+            <article><span>01</span><div class="lp-benefit-icon">⌕</div><h5>Find what holds you back</h5><p>Identify usability barriers and design issues that make it harder for visitors to take action.</p><a href="#lp-audit">Discover opportunities ↗</a></article>
+            <article><span>02</span><div class="lp-benefit-icon">▤</div><h5>Understand performance</h5><p>See key metrics and page-level insights in one clear, easy-to-read dashboard.</p><a href="#lp-audit">Explore your data ↗</a></article>
+            <article><span>03</span><div class="lp-benefit-icon">✧</div><h5>Know what to improve</h5><p>Get prioritised recommendations that turn findings into practical next steps.</p><a href="#lp-audit">See recommendations ↗</a></article>
+          </section>
+          <section class="lp-how" id="lp-how">
+            <div><p class="lp-section-kicker">GET STARTED IN THREE STEPS</p><h4>From URL to <em>action plan.</em></h4><p>No complicated setup. Start with your website and let UX.Report guide your next move.</p></div>
+            <ol><li><b>01</b><span><strong>Enter your website URL</strong><small>Start with the page you want to understand better.</small></span></li><li><b>02</b><span><strong>Review your results</strong><small>Explore performance insights and detected issues.</small></span></li><li><b>03</b><span><strong>Apply recommendations</strong><small>Prioritise improvements and optimise with confidence.</small></span></li></ol>
+          </section>
+          <section class="lp-final-cta" id="lp-audit">
+            <p class="lp-section-kicker">YOUR NEXT IMPROVEMENT STARTS HERE</p>
+            <h4>Ready to see what your website<br/>could do <em>better?</em></h4>
+            <p>Run your first report and uncover opportunities to improve your website.</p>
+            <form class="lp-audit-form"><label class="sr-only" for="lp-url">Website URL</label><input id="lp-url" type="url" placeholder="Enter your website URL (e.g. https://example.com)" required/><button type="submit">Run a Free Report <span>→</span></button></form>
+            <small class="lp-form-feedback" aria-live="polite">Free website report · No credit card required</small>
+          </section>
+        </main>
+        <footer class="lp-footer"><a class="lp-brand" href="#lp-home"><span class="lp-brand-mark">✳</span> UX.Report</a><span>Make every website experience count.</span><a href="#lp-home">Back to top ↑</a></footer>
+      </div>
+    </div>
+    <p class="prototype-hint"><span>↕</span> Scroll inside the preview to explore the full landing page</p>
+  </div>
+</section>
 
 
       
@@ -1715,5 +1891,29 @@
 
 
 
+<script>
+(() => {
+ const root=document.querySelector('.landing-prototype-shell');
+ if(!root || root.dataset.ready) return;
+ root.dataset.ready='true';
+ const form=root.querySelector('.lp-audit-form');
+ const input=root.querySelector('#lp-url');
+ const feedback=root.querySelector('.lp-form-feedback');
+ form?.addEventListener('submit',event=>{
+   event.preventDefault();
+   if(!input.checkValidity()){input.reportValidity();return;}
+   feedback.textContent='Thanks! This is a visual prototype — report generation is not connected yet.';
+   feedback.style.color='#d8f28a';
+ });
+ root.querySelectorAll('a[href^="#lp-"]').forEach(link=>{
+   link.addEventListener('click',event=>{
+     const target=root.querySelector(link.getAttribute('href'));
+     if(!target)return;
+     event.preventDefault();
+     target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+   });
+ });
+})();
+</script>
 </body>
 </html>
