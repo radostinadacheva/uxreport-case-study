@@ -1927,8 +1927,8 @@
 
 <style>
 /* UX.Report improved onboarding prototype — step 2 */
-.uxref-viewport{position:relative}.ux-onboarding-overlay{position:absolute;inset:0;z-index:50;display:none;width:100%;height:100%;background:#111;color:#f5f5f5;font-family:inherit;overflow:auto}
-.ux-onboarding-overlay.is-open{display:flex;flex-direction:column}
+.uxref-viewport{position:relative;overflow-y:auto;overflow-x:hidden}.ux-onboarding-overlay{position:relative;z-index:1;display:none;width:100%;min-height:650px;height:auto;background:#111;color:#f5f5f5;font-family:inherit;overflow:visible}
+.ux-onboarding-overlay.is-open{display:flex;flex-direction:column}.uxref-viewport.is-onboarding #uxref-home{display:none!important}.uxref-viewport.is-onboarding{scrollbar-color:#555 #080808}
 .ux-onboarding-topbar{height:57px;flex:0 0 57px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #252525;background:#111}
 .ux-onboarding-back{position:absolute;left:25px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#eee;font-size:25px;cursor:pointer}
 .ux-onboarding-steps{display:flex;align-items:center;gap:12px;font-size:10px;color:#c5c5c9;white-space:nowrap}
@@ -1937,7 +1937,7 @@
 .ux-onboarding-step.done b{background:#26301d;color:#d5ef7c;font-size:14px}
 .ux-onboarding-step.active b{background:#303034;color:#fff}
 .ux-onboarding-step-line{width:38px;height:1px;background:#303034}
-.ux-onboarding-content{flex:1;min-height:calc(100% - 57px);display:grid;grid-template-columns:1fr 1fr}
+.ux-onboarding-content{flex:1;min-height:593px;display:grid;grid-template-columns:1fr 1fr}
 .ux-onboarding-left{display:flex;align-items:center;justify-content:center;padding:56px 8vw;background:#121212}
 .ux-onboarding-form-content{width:min(100%,362px);text-align:left}
 .ux-onboarding-progress{display:flex;align-items:center;gap:8px;margin-bottom:29px;color:#c5c5c9;font-size:11px}
@@ -2021,8 +2021,8 @@
  const toast=overlay?.querySelector('.ux-onboarding-toast');
  input?.addEventListener('focus',()=>{if(!input.value.trim()) input.value='https://gymshark.com';});
  input?.addEventListener('click',()=>{if(!input.value.trim()) input.value='https://gymshark.com';});
- const open=()=>{if(input && !input.value.trim()) input.value='https://gymshark.com';viewport?.scrollTo({top:0,behavior:'smooth'});overlay?.classList.add('is-open');overlay?.setAttribute('aria-hidden','false');};
- const hide=()=>{overlay?.classList.remove('is-open');overlay?.setAttribute('aria-hidden','true');};
+ const open=()=>{if(input && !input.value.trim()) input.value='https://gymshark.com';viewport?.classList.add('is-onboarding');viewport?.scrollTo({top:0,behavior:'smooth'});overlay?.classList.add('is-open');overlay?.setAttribute('aria-hidden','false');};
+ const hide=()=>{overlay?.classList.remove('is-open');overlay?.setAttribute('aria-hidden','true');viewport?.classList.remove('is-onboarding');viewport?.scrollTo({top:0,behavior:'smooth'});};
  form?.addEventListener('submit',event=>{
    event.preventDefault();
    input.value='https://gymshark.com';
