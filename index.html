@@ -593,8 +593,16 @@
     place-items: center;
     border-right: 1px solid #d9b4c4;
     color: #a95173;
-    font-size: 36px;
-    line-height: 1;
+  }
+  .case-business-icon svg {
+    display: block;
+    width: 39px;
+    height: 39px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .case-business-note strong {
     display: block;
@@ -1362,7 +1370,16 @@
             </section>
 
             <aside class="case-business-note" aria-label="Business problem">
-              <span class="case-business-icon" aria-hidden="true">◎</span>
+              <span class="case-business-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" role="img" focusable="false">
+                <circle cx="19" cy="29" r="15" />
+                <circle cx="19" cy="29" r="9" />
+                <circle cx="19" cy="29" r="3" />
+                <path d="M21.5 26.5 38 10" />
+                <path d="M29.5 9.5 38 10 38.5 18.5" />
+                <path d="M34 14 39.5 8.5 44 9 43.5 13.5 38 19" />
+              </svg>
+            </span>
               <div><strong>Business problem</strong><span>Visitors fail to understand the product’s value and leave without registering.</span></div>
             </aside>
 
