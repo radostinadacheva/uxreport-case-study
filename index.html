@@ -2335,17 +2335,19 @@
  performanceView?.querySelector('.uxdash-detail-back')?.addEventListener('click',()=>setDashboardView('pages'));
  const approvalModal=performanceView?.querySelector('#uxdash-approval-modal');
  const approvalToast=performanceView?.querySelector('#uxdash-approval-toast');
+ let selectedApprovalButton=null;
  const closeApproval=()=>{if(approvalModal) approvalModal.hidden=true;};
  performanceView?.querySelectorAll('.uxdash-approve-trigger').forEach(button=>{
    button.addEventListener('click',()=>{
+     selectedApprovalButton=button;
      if(approvalToast) approvalToast.hidden=true;
      if(approvalModal) approvalModal.hidden=false;
    });
  });
  approvalModal?.querySelector('.uxdash-approval-cancel')?.addEventListener('click',closeApproval);
  approvalModal?.querySelector('.uxdash-approval-confirm')?.addEventListener('click',()=>{
-   const activeButton=performanceView.querySelector('.uxdash-approve-trigger:not([disabled])');
-   if(activeButton){
+   const activeButton=selectedApprovalButton;
+   if(activeButton && !activeButton.disabled){
      activeButton.disabled=true;
      activeButton.textContent='Approved';
      const status=document.createElement('span');
