@@ -530,51 +530,99 @@
     color: #171717;
   }
   .case-context-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 520px) minmax(220px, 1fr);
-    column-gap: 48px;
-    align-items: start;
+    display: block;
+    width: 100%;
   }
-  .case-context-copy { min-width: 0; }
-  .case-context-block { margin: 0 0 38px; }
+  .case-context-copy {
+    width: min(100%, 880px);
+    margin: 0 auto;
+    min-width: 0;
+    text-align: center;
+  }
+  .case-context-block {
+    margin: 0 auto 43px;
+    padding: 0 0 38px;
+    position: relative;
+  }
+  .case-context-block:not(.case-context-goals)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 76px;
+    height: 1px;
+    background: #dedade;
+    transform: translateX(-50%);
+  }
   .case-context-label {
     margin: 0 0 16px;
-    color: #858585;
+    color: #77727a;
     font-size: 12px;
     line-height: 1.35;
-    font-weight: 700;
+    font-weight: 750;
+    letter-spacing: .12em;
   }
   .case-context-text {
-    margin: 0;
+    max-width: 850px;
+    margin: 0 auto;
     color: #171717;
     font-size: clamp(18px, 1.5vw, 21px);
-    line-height: 1.32;
+    line-height: 1.42;
     letter-spacing: -.18px;
   }
   .case-business-note {
-    align-self: center;
+    width: min(100%, 820px);
+    box-sizing: border-box;
     display: grid;
-    grid-template-columns: 64px 1fr;
+    grid-template-columns: 58px minmax(0, 1fr);
     align-items: center;
-    gap: 16px;
-    margin-top: 250px;
-    color: #c58a16;
-    font-size: 13px;
-    line-height: 1.4;
+    gap: 20px;
+    margin: -4px auto 42px;
+    padding: 20px 26px;
+    border-radius: 14px;
+    background: #f8f0f4;
+    color: #a95173;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
   }
-  .case-business-note::before {
-    content: '';
+  .case-business-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-right: 1px solid #d9b4c4;
+    color: #a95173;
+    font-size: 36px;
+    line-height: 1;
+  }
+  .case-business-note strong {
     display: block;
-    border-top: 1px dashed #c58a16;
+    margin-bottom: 3px;
+    color: #a95173;
+    font-size: 15px;
+    font-weight: 700;
   }
-  .case-business-note strong { display: block; font-weight: 500; }
-  .case-business-note span { display: block; }
+  .case-business-note span:last-child {
+    display: block;
+    color: #625a62;
+  }
+  .case-context-goals { margin-bottom: 0; padding-bottom: 0; }
   @media (max-width: 700px) {
     .case-context-section { margin-top: 68px; padding: 0 22px; }
-    .case-context-grid { grid-template-columns: 1fr; row-gap: 0; }
-    .case-context-block { margin-bottom: 32px; }
-    .case-context-text { font-size: 18px; }
-    .case-business-note { margin: -4px 0 34px; grid-template-columns: 36px 1fr; }
+    .case-context-copy { width: 100%; }
+    .case-context-block { margin-bottom: 32px; padding-bottom: 30px; }
+    .case-context-text { font-size: 18px; line-height: 1.45; }
+    .case-business-note {
+      width: 100%;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 12px;
+      margin: -2px auto 34px;
+      padding: 16px;
+    }
+    .case-business-icon { width: 36px; height: 40px; font-size: 30px; }
+    .case-business-note strong { font-size: 14px; }
+    .case-business-note span:last-child { font-size: 12px; }
   }
 
   .atomic-section {
@@ -1303,25 +1351,26 @@
       <section class="case-context-section" aria-label="Project introduction, problem and goals">
         <div class="case-context-grid">
           <div class="case-context-copy">
-            <section class="case-context-block" aria-labelledby="context-intro-heading">
-              <h3 class="case-context-label" id="context-intro-heading">Introduction Section: Setting the Stage</h3>
+            <section class="case-context-block case-context-intro" aria-labelledby="context-intro-heading">
+              <h3 class="case-context-label" id="context-intro-heading">INTRODUCTION</h3>
               <p class="case-context-text">This case study explores the design challenges of UX.Report, focusing on how its digital experience can better support users throughout their journey. The project examines the existing experience and explores opportunities to make the platform clearer, more intuitive, and more valuable.</p>
             </section>
 
-            <section class="case-context-block" aria-labelledby="context-problem-heading">
-              <h3 class="case-context-label" id="context-problem-heading">Problem Section: Identifying the Challenges</h3>
+            <section class="case-context-block case-context-problem" aria-labelledby="context-problem-heading">
+              <h3 class="case-context-label" id="context-problem-heading">PROBLEM</h3>
               <p class="case-context-text">The current experience does not sufficiently guide users from their initial audit towards website optimization. As a result, users may struggle to understand how to turn the platform’s insights into practical actions.</p>
             </section>
 
-            <section class="case-context-block" aria-labelledby="context-goals-heading">
-              <h3 class="case-context-label" id="context-goals-heading">Goals Section: Defining the Objectives</h3>
+            <aside class="case-business-note" aria-label="Business problem">
+              <span class="case-business-icon" aria-hidden="true">◎</span>
+              <div><strong>Business problem</strong><span>Visitors fail to understand the product’s value and leave without registering.</span></div>
+            </aside>
+
+            <section class="case-context-block case-context-goals" aria-labelledby="context-goals-heading">
+              <h3 class="case-context-label" id="context-goals-heading">GOALS</h3>
               <p class="case-context-text">Improve the marketing homepage to communicate the product’s value and encourage registration, while redesigning the post-audit experience. The aim is to create a more intuitive journey that helps users understand their results and take the first steps towards optimization.</p>
             </section>
           </div>
-
-          <aside class="case-business-note" aria-label="Business problem">
-            <div><strong>Business problem</strong><span>(Visitors fail to understand the product’s value and leave without registering)</span></div>
-          </aside>
         </div>
       </section>
 
