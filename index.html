@@ -1752,7 +1752,7 @@
     <div class="north-star-divider" aria-hidden="true"></div>
     <div class="north-star-copy">
       <p class="north-star-eyebrow">RESEARCH CONTEXT</p>
-      <p class="north-star-description">The Usability Expert Review identified <strong>15 findings across 3 evaluated areas and 5 usability attributes</strong>. Key issues included insufficient context for Page Performance metrics, unclear explanations of what happens after approving a variation, and optimisation recommendations that may not be relevant to the selected page. These findings highlight three challenges for first-time users: understanding performance insights, identifying relevant optimisation opportunities, and knowing what to expect from their actions. To evaluate whether the redesigned experience addresses these issues, we propose a usability study using three complementary metrics: <strong>Task Completion Rate, Time on Task, and SEQ (Single Ease Question)</strong>.</p>
+      <p class="north-star-description">The Usability Expert Review identified <strong>15 findings across 3 evaluated areas and 5 usability attributes</strong>. Key issues included insufficient context for Page Performance metrics, unclear explanations of what happens after approving a variation, and optimisation recommendations that may not be relevant to the selected page. These findings highlight three challenges for first-time users: understanding performance insights, identifying relevant optimisation opportunities, and knowing what to expect from their actions. To evaluate whether the redesigned experience addresses these issues, we propose a usability study using three complementary metrics: <strong>Task Success Rate, Time on Task, and SEQ (Single Ease Question)</strong>.</p>
     </div>
   </div>
 </section>
@@ -1775,14 +1775,12 @@
     <div class="measurement-metrics" aria-label="Three proposed UX measurement metrics">
       <article class="measurement-metric-card">
         <div class="measurement-card-top"><span class="measurement-icon measurement-target" aria-hidden="true"><i></i></span><span class="measurement-index">01</span></div>
-        <h3>Task Completion Rate</h3>
-        <p>Measures how many participants successfully complete each task.</p>
-        <div class="measurement-visual formula-visual">
-          <div class="formula-top"><span>Completed tasks</span><b>× 100</b></div>
-          <div class="formula-rule"></div>
-          <span>All participants</span>
+        <h3>Task Success Rate</h3>
+        <p>Measures how successfully participants complete a task, including partial success and failure.</p>
+        <div class="measurement-visual success-level-visual" aria-label="Four task success levels: complete success 1, minor issue 0.5, major issue 0.25, failure 0">
+          <div><b>1</b><span>Complete</span></div><div><b>0.5</b><span>Minor issue</span></div><div><b>0.25</b><span>Major issue</span></div><div><b>0</b><span>Failure</span></div>
         </div>
-        <p class="measurement-track"><b>How to track</b> Record completed and failed tasks, noting errors and assistance needed.</p>
+        <p class="measurement-track"><b>How to track</b> Classify each participant's outcome into four success levels and report the percentage in each level.</p>
       </article>
 
       <article class="measurement-metric-card">
@@ -1872,6 +1870,10 @@
 .measurement-metric-card h3{margin:0 0 8px;font-size:19px;line-height:1.2;font-weight:650;letter-spacing:-.03em}
 .measurement-metric-card>p:not(.measurement-track){min-height:43px;margin:0;color:#6b6a70;font-size:12px;line-height:1.5}
 .measurement-visual{min-height:85px;margin:17px 0 15px;padding:14px 12px;border-radius:9px;background:#faf5f7;display:flex;flex-direction:column;justify-content:center}
+.success-level-visual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-items:center;text-align:center}
+.success-level-visual>div{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.success-level-visual b{width:34px;height:34px;display:grid;place-items:center;border:1.5px solid #a95173;border-radius:50%;background:#fff;color:#a95173;font-size:11px;font-weight:650}
+.success-level-visual span{font-size:9px;line-height:1.2;color:#77717a}
 .formula-visual{align-items:center;color:#26242a;font-size:12px}
 .formula-top{display:flex;align-items:center;gap:18px}
 .formula-top b{color:#a95173;font-size:14px}
