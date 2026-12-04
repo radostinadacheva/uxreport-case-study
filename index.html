@@ -2077,6 +2077,14 @@
 @media(max-width:850px){.uxdash-detail-metrics{margin-top:28px}.uxdash-metric-copy .uxdash-metric-description{max-width:none}}
 
 
+
+/* Keep the Page Optimisations / Performance surface filling the full dashboard height */
+.uxdash-main.is-page-surface{background:#19191c!important}
+.uxdash-main.is-page-surface>.uxdash-page-view,
+.uxdash-main.is-page-surface>.uxdash-detail-view{flex:1 0 100%;width:100%;min-height:100%;height:auto;box-sizing:border-box;background:#19191c}
+.uxdash-main.is-page-surface>.uxdash-page-view[hidden],
+.uxdash-main.is-page-surface>.uxdash-detail-view[hidden]{display:none!important}
+
 /* Dashboard viewport: fixed sidebar, independent content scrolling */
 .uxref-shell .landing-prototype-topbar{border-top:0!important;box-shadow:none!important}
 .uxref-viewport.is-dashboard{overflow:hidden!important;overscroll-behavior:none}
@@ -2334,6 +2342,7 @@
    overviewNav?.classList.toggle('active',view==='overview');
    pagesNav?.classList.toggle('active',view==='pages'||view==='performance');
    const dashboardMain=dashboard?.querySelector('.uxdash-main');
+   dashboardMain?.classList.toggle('is-page-surface',view==='pages'||view==='performance');
    if(dashboardMain) dashboardMain.scrollTo({top:0});
  };
  overviewNav?.addEventListener('click',()=>setDashboardView('overview'));
