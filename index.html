@@ -2264,7 +2264,21 @@
  };
  overviewNav?.addEventListener('click',()=>setDashboardView('overview'));
  pagesNav?.addEventListener('click',()=>setDashboardView('pages'));
- dashboard?.querySelectorAll('.uxdash-view-btn').forEach(button=>button.addEventListener('click',()=>setDashboardView('performance')));
+ const optimisationRows=dashboard?.querySelectorAll('.uxdash-table tbody tr');
+ optimisationRows?.forEach(row=>{
+   row.style.cursor='pointer';
+   row.setAttribute('tabindex','0');
+   row.setAttribute('role','link');
+   row.setAttribute('aria-label','Open Page Performance');
+   row.addEventListener('click',()=>setDashboardView('performance'));
+   row.addEventListener('keydown',event=>{
+     if(event.key==='Enter'||event.key===' '){event.preventDefault();setDashboardView('performance');}
+   });
+ });
+ dashboard?.querySelectorAll('.uxdash-view-btn').forEach(button=>{
+   button.style.cursor='pointer';
+   button.addEventListener('click',event=>{event.stopPropagation();setDashboardView('performance');});
+ });
  performanceView?.querySelector('.uxdash-detail-back')?.addEventListener('click',()=>setDashboardView('pages'));
  const pageSearch=dashboard?.querySelector('.uxdash-search input');
  pageSearch?.addEventListener('input',()=>{
