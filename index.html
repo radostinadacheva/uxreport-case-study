@@ -2076,6 +2076,25 @@
 .uxdash-detail-view{position:relative}
 @media(max-width:850px){.uxdash-detail-metrics{margin-top:28px}.uxdash-metric-copy .uxdash-metric-description{max-width:none}}
 
+
+/* Dashboard viewport: fixed sidebar, independent content scrolling */
+.uxref-shell .landing-prototype-topbar{border-top:0!important;box-shadow:none!important}
+.uxref-viewport.is-dashboard{overflow:hidden!important;overscroll-behavior:none}
+#ux-dashboard,#ux-dashboard.is-visible{height:100%;min-height:0;max-height:100%;overflow:hidden;border:0;border-top:0;box-shadow:none;align-items:stretch}
+.uxdash-sidebar{position:relative;inset:auto;align-self:stretch;height:100%;min-height:0;max-height:100%;overflow:hidden;flex:0 0 180px;padding:25px 11px 0;border-top:0}
+.uxdash-brand{margin:0 0 43px 1px}
+.uxdash-main{height:100%;min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-color:#555 #19191c;scrollbar-width:thin;padding:0;gap:13px}
+.uxdash-view-overview,.uxdash-page-view,.uxdash-detail-view{min-height:100%}
+.uxdash-main::-webkit-scrollbar{width:7px}
+.uxdash-main::-webkit-scrollbar-track{background:#19191c}
+.uxdash-main::-webkit-scrollbar-thumb{background:#4b4b50;border-radius:8px}
+@media(max-width:720px){
+ #ux-dashboard,#ux-dashboard.is-visible{min-height:0;height:100%;max-height:100%}
+ .uxdash-sidebar{height:100%;min-height:0;max-height:100%;padding-top:22px;flex-basis:112px}
+ .uxdash-brand{margin-bottom:35px}
+ .uxdash-main{height:100%;min-height:0;max-height:100%;padding-top:0}
+}
+
 /* Page Optimisations screen inside the dashboard preview */
 .uxdash-view-overview{display:flex;flex-direction:column;gap:13px;min-height:100%}
 .uxdash-view-overview[hidden]{display:none!important}
@@ -2314,7 +2333,8 @@
    performanceView?.toggleAttribute('hidden',view!=='performance');
    overviewNav?.classList.toggle('active',view==='overview');
    pagesNav?.classList.toggle('active',view==='pages'||view==='performance');
-   if(viewport) viewport.scrollTo({top:0});
+   const dashboardMain=dashboard?.querySelector('.uxdash-main');
+   if(dashboardMain) dashboardMain.scrollTo({top:0});
  };
  overviewNav?.addEventListener('click',()=>setDashboardView('overview'));
  pagesNav?.addEventListener('click',()=>setDashboardView('pages'));
@@ -2384,8 +2404,8 @@
  });
  close?.addEventListener('click',hide);
  previous?.addEventListener('click',hide);
- next?.addEventListener('click',()=>{overlay?.classList.remove('is-open');overlay?.setAttribute('aria-hidden','true');dashboard?.classList.add('is-visible');viewport?.classList.add('is-onboarding');viewport?.scrollTo({top:0,behavior:'smooth'});});
- dashboardClose?.addEventListener('click',()=>{dashboard?.classList.remove('is-visible');viewport?.classList.remove('is-onboarding');viewport?.scrollTo({top:0,behavior:'smooth'});});
+ next?.addEventListener('click',()=>{overlay?.classList.remove('is-open');overlay?.setAttribute('aria-hidden','true');dashboard?.classList.add('is-visible');viewport?.classList.add('is-onboarding','is-dashboard');viewport?.scrollTo({top:0});dashboard?.querySelector('.uxdash-main')?.scrollTo({top:0});});
+ dashboardClose?.addEventListener('click',()=>{dashboard?.classList.remove('is-visible');viewport?.classList.remove('is-onboarding','is-dashboard');viewport?.scrollTo({top:0,behavior:'smooth'});});
  document.addEventListener('keydown',event=>{if(event.key==='Escape' && overlay?.classList.contains('is-open'))hide();});
 })();
 </script>
