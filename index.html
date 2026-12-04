@@ -2037,6 +2037,44 @@
 @media(max-width:850px){.uxdash-detail-view{padding:42px 18px 28px}.uxdash-detail-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.uxdash-detail-content{grid-template-columns:1fr;gap:30px}.uxdash-store-preview{max-width:620px}.uxdash-donut{width:190px}}
 @media(max-width:560px){.uxdash-detail-head{display:block}.uxdash-auto{margin-top:18px}.uxdash-detail-metrics{gap:20px 10px}.uxdash-metric-icon{width:35px;height:35px;flex-basis:35px;font-size:17px}.uxdash-metric-copy strong{font-size:18px}.uxdash-metric-copy em{display:block;margin:4px 0 0}.uxdash-store-preview{height:230px}.uxdash-store-hero{height:150px}.uxdash-store-caption{font-size:12px}.uxdash-mobile-preview{height:210px;width:32%}.uxdash-mobile-photo{height:115px}.uxdash-lineup-table{min-width:620px}.uxdash-lineup{overflow-x:auto}}
 
+
+/* Context-first performance metrics and explicit approval flow */
+.uxdash-detail-metrics{align-items:stretch}
+.uxdash-detail-metric{align-items:flex-start;padding:15px 13px;background:#202025;border:1px solid #303036;border-radius:8px;gap:11px}
+.uxdash-metric-icon{width:37px;height:37px;flex-basis:37px;font-size:18px}
+.uxdash-metric-copy{min-width:0}
+.uxdash-metric-copy small{font-size:10px;color:#c5c5ca;margin:1px 0 7px}
+.uxdash-metric-copy strong{font-size:22px}
+.uxdash-metric-copy em{font-size:9px}
+.uxdash-metric-copy .uxdash-metric-description{display:block;color:#92929a;font-size:9px;line-height:1.45;margin-top:8px;max-width:180px}
+.uxdash-metric-context{display:flex;align-items:center;gap:7px;color:#a6a6ad;font-size:9px;margin:-16px 0 18px}
+.uxdash-metric-context b{color:#d5d5d9;font-weight:500}
+.uxdash-approve-wrap{outline:0;padding:0}
+.uxdash-approve-wrap .uxdash-approve{background:#e8e8eb;color:#17171a}
+.uxdash-approve{transition:background .15s,transform .15s}
+.uxdash-approve:hover{transform:translateY(-1px);background:#fff}
+.uxdash-approval-status{display:inline-block;margin-left:7px;padding:4px 7px;border-radius:12px;background:#26351f;color:#a7d66e;font-size:8px}
+.uxdash-approval-modal{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:#08080bc9;backdrop-filter:blur(4px)}
+.uxdash-approval-modal[hidden]{display:none}
+.uxdash-approval-dialog{width:min(440px,100%);padding:25px;border:1px solid #424249;border-radius:12px;background:#222227;color:#f1f1f3;box-shadow:0 20px 70px #0009}
+.uxdash-approval-kicker{font-size:9px;color:#a6d86e;text-transform:uppercase;letter-spacing:1px}
+.uxdash-approval-dialog h3{font-size:19px;font-weight:500;margin:10px 0 8px}
+.uxdash-approval-dialog>p{font-size:11px;line-height:1.6;color:#b8b8bf;margin:0 0 17px}
+.uxdash-approval-steps{display:grid;gap:12px;padding:15px;background:#19191d;border-radius:8px;margin:0 0 20px}
+.uxdash-approval-step{display:grid;grid-template-columns:25px 1fr;gap:9px;align-items:start}
+.uxdash-approval-step>span{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#303039;color:#b5d68a;font-size:10px}
+.uxdash-approval-step b{display:block;font-size:10px;font-weight:500;margin-bottom:3px}
+.uxdash-approval-step small{display:block;color:#9e9ea6;font-size:9px;line-height:1.45}
+.uxdash-approval-note{font-size:9px!important;color:#888891!important;margin-bottom:18px!important}
+.uxdash-approval-actions{display:flex;justify-content:flex-end;gap:9px}
+.uxdash-approval-actions button{border:0;border-radius:18px;padding:9px 14px;font-size:10px;cursor:pointer}
+.uxdash-approval-cancel{background:#36363d;color:#ddd}
+.uxdash-approval-confirm{background:#dce9c7;color:#20251a;font-weight:600}
+.uxdash-approval-toast{position:sticky;bottom:12px;display:inline-block;margin-top:12px;padding:9px 13px;border-radius:7px;background:#26351f;color:#b8e28b;font-size:10px}
+.uxdash-approval-toast[hidden]{display:none}
+.uxdash-detail-view{position:relative}
+@media(max-width:850px){.uxdash-detail-metrics{margin-top:28px}.uxdash-metric-copy .uxdash-metric-description{max-width:none}}
+
 /* Page Optimisations screen inside the dashboard preview */
 .uxdash-view-overview{display:flex;flex-direction:column;gap:13px;min-height:100%}
 .uxdash-view-overview[hidden]{display:none!important}
@@ -2171,12 +2209,12 @@
         <header class="uxdash-detail-title"><h2>Page Performance</h2><p>Pages <span>→ gymshark---vital-seamless-tank-with...</span></p></header>
         <label class="uxdash-auto">Optimize Automatically <input type="checkbox" checked aria-label="Optimize automatically"></label>
       </div>
-      <div class="uxdash-detail-metrics uxdash-issue-outline" aria-label="Performance metrics highlighted as issue 1">
-        <span class="uxdash-issue-dot">1</span>
-        <div class="uxdash-detail-metric"><span class="uxdash-metric-icon">◉</span><span class="uxdash-metric-copy"><small>Impressions</small><strong>22863</strong><em>↑ 14%</em></span></div>
-        <div class="uxdash-detail-metric"><span class="uxdash-metric-icon">◷</span><span class="uxdash-metric-copy"><small>Engagement</small><strong>12386</strong><em>↑ 224%</em></span></div>
-        <div class="uxdash-detail-metric"><span class="uxdash-metric-icon">♧</span><span class="uxdash-metric-copy"><small>Conversions</small><strong>240</strong><em>↑ 332%</em></span></div>
-        <div class="uxdash-detail-metric"><span class="uxdash-metric-icon">▣</span><span class="uxdash-metric-copy"><small>Variants</small><strong>66/100</strong></span></div>
+      <div class="uxdash-metric-context"><b>Performance overview</b><span>·</span><span>Understand what each metric measures</span></div>
+      <div class="uxdash-detail-metrics" aria-label="Page performance metrics with explanations">
+        <div class="uxdash-detail-metric"><span class="uxdash-metric-icon">◉</span><span class="uxdash-metric-copy"><small>Impressions</small><strong>22,863</strong><em>↑ 14%</em><span class="uxdash-metric-description">How many times this page was displayed to visitors</span></span></div>
+        <div class="uxdash-detail-metric"><span class="uxdash-metric-icon">◷</span><span class="uxdash-metric-copy"><small>Engagement</small><strong>12,386</strong><em>↑ 224%</em><span class="uxdash-metric-description">Visits in which users interacted with the page</span></span></div>
+        <div class="uxdash-detail-metric"><span class="uxdash-metric-icon">♧</span><span class="uxdash-metric-copy"><small>Conversions</small><strong>240</strong><em>↑ 332%</em><span class="uxdash-metric-description">Completed target actions, such as a purchase</span></span></div>
+        <div class="uxdash-detail-metric"><span class="uxdash-metric-icon">▣</span><span class="uxdash-metric-copy"><small>Variants</small><strong>66/100</strong><span class="uxdash-metric-description">Page variants included in the optimisation score</span></span></div>
       </div>
       <div class="uxdash-detail-content">
         <div class="uxdash-store-preview" aria-label="Gymshark desktop and mobile page previews">
@@ -2195,11 +2233,26 @@
         <table class="uxdash-lineup-table">
           <thead><tr><th>Variant</th><th>Severity</th><th>Confidence</th><th>Solution</th><th>Action</th></tr></thead>
           <tbody>
-            <tr><td>Headline Descriptiveness and Clear Value Proposition</td><td>High</td><td>92%</td><td>Clarify the main benefit in the hero headline</td><td><button class="uxdash-approve" type="button">Preview</button> <span class="uxdash-approve-wrap"><button class="uxdash-approve" type="button">✧ Approve variation</button></span></td></tr>
-            <tr><td>Improve Product Page Trust Signals</td><td>Medium</td><td>86%</td><td>Add visible customer proof near the CTA</td><td><button class="uxdash-approve" type="button">Preview</button> <button class="uxdash-approve" type="button">Approve variation</button></td></tr>
+            <tr><td>Headline Descriptiveness and Clear Value Proposition</td><td>High</td><td>92%</td><td>Clarify the main benefit in the hero headline</td><td><button class="uxdash-approve" type="button">Preview</button> <button class="uxdash-approve uxdash-approve-trigger" type="button">Approve variation</button></td></tr>
+            <tr><td>Improve Product Page Trust Signals</td><td>Medium</td><td>86%</td><td>Add visible customer proof near the CTA</td><td><button class="uxdash-approve" type="button">Preview</button> <button class="uxdash-approve uxdash-approve-trigger" type="button">Approve variation</button></td></tr>
           </tbody>
         </table>
       </section>
+      <div class="uxdash-approval-modal" id="uxdash-approval-modal" hidden role="dialog" aria-modal="true" aria-labelledby="uxdash-approval-title">
+        <div class="uxdash-approval-dialog">
+          <span class="uxdash-approval-kicker">Review before approval</span>
+          <h3 id="uxdash-approval-title">Add this variation to the test?</h3>
+          <p>You are approving a proposed page variation for testing. The change will not replace the live page immediately.</p>
+          <div class="uxdash-approval-steps">
+            <div class="uxdash-approval-step"><span>1</span><div><b>Variation added to the active test</b><small>The approved version becomes part of the optimisation experiment.</small></div></div>
+            <div class="uxdash-approval-step"><span>2</span><div><b>Visitors are included in the test</b><small>The original page remains available while performance is measured.</small></div></div>
+            <div class="uxdash-approval-step"><span>3</span><div><b>Compare results before applying a winner</b><small>Review conversion and engagement results before deciding which version to keep.</small></div></div>
+          </div>
+          <p class="uxdash-approval-note">You can review the test results before making a permanent page change.</p>
+          <div class="uxdash-approval-actions"><button class="uxdash-approval-cancel" type="button">Cancel</button><button class="uxdash-approval-confirm" type="button">Confirm and add to test</button></div>
+        </div>
+      </div>
+      <p class="uxdash-approval-toast" id="uxdash-approval-toast" role="status" hidden>Variation approved and added to the active test.</p>
     </section>
   </div>
 </section>
@@ -2280,6 +2333,31 @@
    button.addEventListener('click',event=>{event.stopPropagation();setDashboardView('performance');});
  });
  performanceView?.querySelector('.uxdash-detail-back')?.addEventListener('click',()=>setDashboardView('pages'));
+ const approvalModal=performanceView?.querySelector('#uxdash-approval-modal');
+ const approvalToast=performanceView?.querySelector('#uxdash-approval-toast');
+ const closeApproval=()=>{if(approvalModal) approvalModal.hidden=true;};
+ performanceView?.querySelectorAll('.uxdash-approve-trigger').forEach(button=>{
+   button.addEventListener('click',()=>{
+     if(approvalToast) approvalToast.hidden=true;
+     if(approvalModal) approvalModal.hidden=false;
+   });
+ });
+ approvalModal?.querySelector('.uxdash-approval-cancel')?.addEventListener('click',closeApproval);
+ approvalModal?.querySelector('.uxdash-approval-confirm')?.addEventListener('click',()=>{
+   const activeButton=performanceView.querySelector('.uxdash-approve-trigger:not([disabled])');
+   if(activeButton){
+     activeButton.disabled=true;
+     activeButton.textContent='Approved';
+     const status=document.createElement('span');
+     status.className='uxdash-approval-status';
+     status.textContent='In test';
+     activeButton.parentElement.appendChild(status);
+   }
+   closeApproval();
+   if(approvalToast){approvalToast.hidden=false;approvalToast.textContent='Variation approved and added to the active test.';}
+ });
+ approvalModal?.addEventListener('click',event=>{if(event.target===approvalModal) closeApproval();});
+
  const pageSearch=dashboard?.querySelector('.uxdash-search input');
  pageSearch?.addEventListener('input',()=>{
    const q=pageSearch.value.toLowerCase();
